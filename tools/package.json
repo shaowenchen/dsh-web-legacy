@@ -1,0 +1,11 @@
+{
+  "name": "dsh-web-legacy-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline build tools for transforming official DSH web client assets to Safari 14 / iOS 14.",
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "core-js": "3.47.0",
+    "esbuild": "0.28.2"
+  }
+}

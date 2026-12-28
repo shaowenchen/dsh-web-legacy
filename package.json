@@ -1,0 +1,54 @@
+{
+  "name": "dsh-web-legacy",
+  "version": "0.1.0",
+  "description": "Serves an offline-built Safari 14 / iOS 14 compatible DSH frontend at /legacy/ and forwards /legacy-api (HTTP, SSE, WebSocket) to DSH or a configured bridge port.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/",
+    "assets/",
+    "legacy/",
+    "web-legacy/dist/",
+    "locale/",
+    "docs/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "legacy-webview",
+    "safari14",
+    "ios14"
+  ],
+  "author": "shaowenchen",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.4.0-rc.1 <1.0.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test --test-force-exit test/*.test.mjs",
+    "build:legacy": "node tools/build-legacy.mjs",
+    "build:frontend": "npm --prefix web-legacy run build && npm --prefix web-legacy run verify",
+    "verify:frontend": "npm --prefix web-legacy run verify"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+web-legacy/node_modules/
+web-legacy/.npm-cache/
+legacy/
+.verify-*/
+.verify-*.log
+.verify-*.mjs
+.verify-*.yml
+.verify-*.err
+.verify-*.txt
+*.log

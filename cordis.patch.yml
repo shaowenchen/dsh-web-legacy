@@ -1,0 +1,13 @@
+# Bundle patch layer for dsh-web-legacy.
+#
+# Startup performs no build and spawns no process: it only checks that
+# dist/index.html exists, serves the prebuilt frontend at /legacy/, and
+# forwards /legacy-api (HTTP, SSE, WebSocket) to DSH's /api or the configured
+# bridge (apiBase). The root path "/" is never touched.
+- insert:
+    - id: dsh-web-legacy
+      name: dsh-web-legacy
+      config:
+        route: /legacy
+        apiRoute: /legacy-api
+        apiPrefix: /api

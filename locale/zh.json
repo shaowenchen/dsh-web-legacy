@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Legacy web UI",
+    "description": "兼容低版本 iOS 14+ WebView，在 /legacy/ 提供 DSH 官方 Web 界面。",
+    "detail": "docs/DETAIL.zh-CN.md"
+  }
+}

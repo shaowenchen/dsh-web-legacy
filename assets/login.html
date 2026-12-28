@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>DSH Legacy · 登录</title>
+    <style>
+      html, body { height: 100%; margin: 0; background: #f4f5f8; color: #1b1f28; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif; }
+      body { display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; -webkit-text-size-adjust: 100%; }
+      .card { width: 100%; max-width: 420px; background: #fff; border: 1px solid #dfe3ea; border-radius: 14px; padding: 22px 20px; box-shadow: 0 6px 24px rgba(15, 23, 42, .12); box-sizing: border-box; }
+      h1 { margin: 0 0 8px; font-size: 20px; }
+      p { margin: 0 0 14px; color: #6b7280; font-size: 13px; line-height: 1.55; }
+      textarea { width: 100%; min-height: 76px; box-sizing: border-box; resize: vertical; border: 1px solid #dfe3ea; border-radius: 10px; background: #f4f5f8; color: #1b1f28; padding: 10px 12px; font-size: 16px; line-height: 1.4; outline: none; -webkit-appearance: none; }
+      textarea:focus { border-color: #2f5bea; }
+      button { width: 100%; margin-top: 12px; border: 0; border-radius: 10px; background: #2f5bea; color: #fff; font-size: 15px; font-weight: 600; padding: 12px 14px; }
+      button[disabled] { opacity: .5; }
+      .error { min-height: 20px; margin-top: 10px; color: #c0392b; font-size: 13px; }
+      .hint { margin-top: 12px; font-size: 12px; color: #6b7280; }
+      @media (prefers-color-scheme: dark) {
+        html, body { background: #121419; color: #e8ebf0; }
+        .card { background: #1a1d24; border-color: #2e3340; box-shadow: 0 6px 24px rgba(0, 0, 0, .4); }
+        p, .hint { color: #9aa3b2; }
+        textarea { background: #121419; color: #e8ebf0; border-color: #2e3340; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>DSH Legacy</h1>
+      <p>这是兼容 iOS 14 / Safari 14 的官方 DSH Web 界面。请输入 DSH 启动日志里的 token 或完整登录链接。</p>
+      <textarea id="token" rows="3" placeholder="http://…/?token=… 或直接输入 token" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button id="submit" type="button">登录</button>
+      <div id="error" class="error"></div>
+      <div class="hint">登录成功后会自动进入 /legacy/ 页面。也可以先在标准界面登录再回来。</div>
+    </div>
+    <script>
+      (function () {
+        var input = document.getElementById('token')
+        var button = document.getElementById('submit')
+        var error = document.getElementById('error')
+        var busy = false
+
+        function tokenFromLocation() {
+          var match = /[?&]token=([^&#]*)/.exec(location.search || '')
+          if (!match) return ''
+          try { return decodeURIComponent(match[1].replace(/\+/g, ' ')) } catch (e) { return match[1] }
+        }
+
+        function tokenFromInput(raw) {
+          var match = /[?&]token=([^&#\s]+)/.exec(raw)
+          if (!match) return raw.trim()
+          try { return decodeURIComponent(match[1]) } catch (e) { return match[1] }
+        }
+
+        function exchange(token) {
+          if (busy) return
+          if (!token) {
+            error.textContent = '请输入 token 或登录链接'
+            return
+          }
+          busy = true
+          button.disabled = true
+          button.textContent = '登录中…'
+          error.textContent = ''
+          fetch('/?token=' + encodeURIComponent(token), { method: 'GET', credentials: 'same-origin', cache: 'no-store' })
+            .then(function (response) {
+              if (!response.ok) throw new Error(response.status === 401 ? 'token 无效或已过期' : '登录失败（HTTP ' + response.status + '）')
+              location.replace(location.pathname)
+            })
+            .catch(function (failure) {
+              busy = false
+              button.disabled = false
+              button.textContent = '登录'
+              error.textContent = failure && failure.message ? failure.message : '登录失败'
+            })
+        }
+
+        button.addEventListener('click', function () { exchange(tokenFromInput(input.value)) })
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault()
+            exchange(tokenFromInput(input.value))
+          }
+        })
+
+        var fromUrl = tokenFromLocation()
+        if (fromUrl) exchange(fromUrl)
+      })()
+    </script>
+  </body>
+</html>

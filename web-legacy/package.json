@@ -1,0 +1,16 @@
+{
+  "name": "dsh-web-legacy-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-built, Safari 14 / iOS 14 compatible frontend for DSH served at /legacy/.",
+  "scripts": {
+    "dev": "vite --base /legacy/",
+    "build": "vite build",
+    "verify": "node scripts/verify-dist.mjs",
+    "preview": "vite preview --base /legacy/"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
