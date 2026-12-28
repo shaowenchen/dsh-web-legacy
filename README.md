@@ -36,6 +36,8 @@ dsh plugin --profile web add file:/path/to/dsh-web-legacy
 
 Restart `dsh web` afterwards.
 
+To pin a specific plugin revision, append a tag or commit; see [Versions and coexistence](#versions-and-coexistence).
+
 The repository contains source and the offline builder; `legacy/` is generated build output and is not committed. Build the artifact for the running DSH version after installing:
 
 ```sh
@@ -61,6 +63,20 @@ dsh plugin --profile web remove dsh-web-legacy
 
 - DSH `>=0.4.0-rc.1 <1.0.0` and Node.js `>=20`.
 - iOS 14 / Safari 14 WebView; iOS 14.5+ is recommended because flex `gap` is unavailable on iOS 14.0–14.4.
+
+## Versions and coexistence
+
+- **Pin a plugin revision:** `dsh plugin` forwards to pnpm, so a GitHub install accepts a git tag or commit after `#`:
+
+  ```sh
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#v0.1.0
+  # or pin an exact commit
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#<commit>
+  ```
+
+- **Multiple DSH versions:** the install spec selects the plugin package revision, not the DSH-versioned artifacts. One plugin installation can hold artifacts for several DSH versions under `legacy/<dsh-version>/`; the plugin selects the one matching the running DSH version at startup. Build each version with `tools/build-legacy.mjs` into the same `legacy/` directory.
+- **Multiple plugin versions in one profile:** a profile can install only one version of the `dsh-web-legacy` package. To run two plugin revisions side by side, use separate DSH profiles (for example `--profile web-a` and `--profile web-b`) or separate DSH installations.
+- The current package version is `0.1.0`; its `engines.dsh` range is `>=0.4.0-rc.1 <1.0.0`.
 
 ## Usage
 

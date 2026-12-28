@@ -36,6 +36,8 @@ dsh plugin --profile web add file:/path/to/dsh-web-legacy
 
 安装后重启 `dsh web`。
 
+需要固定插件版本时，在 GitHub 地址后追加 tag 或 commit；见[版本与共存](#版本与共存)。
+
 仓库只包含源码和离线构建工具，`legacy/` 是构建产物，不纳入 Git。安装后需要按当前 DSH 版本构建一次：
 
 ```sh
@@ -61,6 +63,20 @@ dsh plugin --profile web remove dsh-web-legacy
 
 - DSH `>=0.4.0-rc.1 <1.0.0`，Node.js `>=20`。
 - iOS 14 / Safari 14 WebView；推荐 iOS 14.5+，因为 flex `gap` 在 iOS 14.0–14.4 不可用。
+
+## 版本与共存
+
+- **固定插件版本：** `dsh plugin` 会把参数转发给 pnpm，所以 GitHub 地址可以用 `#` 追加 git tag 或 commit：
+
+  ```sh
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#v0.1.0
+  # 或固定到具体 commit
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#<commit>
+  ```
+
+- **多个 DSH 版本：** 安装时指定的版本是插件代码版本，不是 DSH 版本产物。同一个插件安装目录下可以同时保存多个 DSH 版本的产物 `legacy/<dsh-version>/`；插件启动时自动选择与当前运行 DSH 版本匹配的目录。针对每个 DSH 版本运行 `tools/build-legacy.mjs`，输出到同一个 `legacy/` 即可。
+- **同一 profile 内多个插件版本：** 一个 profile 同时只能安装一个版本的 `dsh-web-legacy` 包。需要同时运行两个插件版本时，使用不同的 DSH profile（例如 `--profile web-a` 和 `--profile web-b`）或不同的 DSH 安装。
+- 当前插件包版本是 `0.1.0`，`engines.dsh` 范围是 `>=0.4.0-rc.1 <1.0.0`。
 
 ## 使用
 
