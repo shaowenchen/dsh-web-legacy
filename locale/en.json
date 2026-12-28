@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Legacy web UI",
+    "title": "Web(Legacy)",
     "description": "Compatible with older iOS 14+ WebViews; serves the official DSH Web UI at /legacy/.",
     "detail": "docs/DETAIL.md"
   }

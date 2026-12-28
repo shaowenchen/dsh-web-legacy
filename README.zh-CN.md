@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-**Legacy web UI**：在 `/legacy/` 提供官方 DSH Web 界面，供较旧版本的 iOS 14+ WebView 使用。当前 DSH 版本的官方前端 shell 和全部客户端插件 bundle 会离线降级，因此 `/legacy/` 功能与标准 Web 端一致，产物与 DSH 版本一一对应。
+**Web(Legacy)**：在 `/legacy/` 提供官方 DSH Web 界面，供较旧版本的 iOS 14+ WebView 使用。当前 DSH 版本的官方前端 shell 和全部客户端插件 bundle 会离线降级，因此 `/legacy/` 功能与标准 Web 端一致，产物与 DSH 版本一一对应。
 
 仓库：<https://github.com/shaowenchen/dsh-web-legacy>
 

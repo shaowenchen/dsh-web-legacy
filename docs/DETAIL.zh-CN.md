@@ -1,4 +1,4 @@
-# 旧版 Web 界面（与 DSH 版本一一对应）
+# Web(Legacy)（与 DSH 版本一一对应）
 
 在 `/legacy/` 提供该 DSH 版本的**官方 Web 界面**，供 iOS 14 / Safari 14 等旧版 WebView 使用；功能与标准 Web 端一致。
 

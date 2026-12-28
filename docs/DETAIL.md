@@ -1,4 +1,4 @@
-# Legacy web UI (version-matched to DSH)
+# Web(Legacy) (version-matched to DSH)
 
 Serves the official DSH Web UI at `/legacy/` for iOS 14 / Safari 14 WebViews, with functionality matching the standard Web UI.
 

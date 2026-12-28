@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-**Legacy web UI** — serves the official DSH Web UI at `/legacy/` for older iOS 14+ WebViews. The running DSH version's official shell and every client plugin bundle are downleveled offline, so `/legacy/` matches the standard Web UI and its artifacts are versioned one-to-one with DSH.
+**Web(Legacy)** — serves the official DSH Web UI at `/legacy/` for older iOS 14+ WebViews. The running DSH version's official shell and every client plugin bundle are downleveled offline, so `/legacy/` matches the standard Web UI and its artifacts are versioned one-to-one with DSH.
 
 Repository: <https://github.com/shaowenchen/dsh-web-legacy>
 

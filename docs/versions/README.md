@@ -1,4 +1,4 @@
-# Legacy Web UI 版本适配记录
+# Web(Legacy) 版本适配记录
 
 每个已适配的 DSH 版本单独记录为一个文件，文件名与 DSH 版本一致：
 
