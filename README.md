@@ -94,6 +94,7 @@ dsh plugin --profile web remove dsh-web-legacy
 
 - Open `http://<host>:3080/legacy/`. A valid standard-UI Cookie enters directly; otherwise open `/legacy/?token=<launch token>`, exchange the token on the login page, and enter `/legacy/`.
 - `/` remains the standard DSH UI.
+- `http://<host>:3080/?mode=legacy` (optionally with `token=<launch token>`) redirects to `/legacy/`; the root redirect is server-side, so the token is preserved through the exchange. `/#legacy` and `/#legacy/` also redirect from the index. Only the root path `/` is matched; other paths and routes are untouched.
 - Artifacts live in `legacy/<dsh-version>/`; the plugin selects the exact version at startup. Multiple version directories may coexist in one plugin.
 
 ## Downleveling

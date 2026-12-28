@@ -4,11 +4,14 @@ import http from 'node:http'
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import { apply } from '../lib/index.js'
 
 function createHost() {
   const routes = new Map()
   const upgrades = new Map()
+  const indexTransforms = []
+  const requestListeners = []
   const logs = []
   const disposers = []
   const webServer = {
@@ -25,6 +28,13 @@ function createHost() {
       upgrades.set(route.path, route)
       return () => { upgrades.delete(route.path) }
     },
+    tapIndex(transform) {
+      indexTransforms.push(transform)
+      return () => {
+        const index = indexTransforms.indexOf(transform)
+        if (index !== -1) indexTransforms.splice(index, 1)
+      }
+    },
   }
   const ctx = {
     webServer,
@@ -37,9 +47,18 @@ function createHost() {
       if (typeof dispose === 'function') disposers.push(dispose)
       return () => {}
     },
+    on(name, listener, options = {}) {
+      if (name !== 'webserver/request') return () => {}
+      if (options.prepend) requestListeners.unshift(listener)
+      else requestListeners.push(listener)
+      return () => {
+        const index = requestListeners.indexOf(listener)
+        if (index !== -1) requestListeners.splice(index, 1)
+      }
+    },
   }
   return {
-    ctx, routes, upgrades, logs,
+    ctx, routes, upgrades, indexTransforms, requestListeners, logs,
     dispose() { for (let i = disposers.length - 1; i >= 0; i--) disposers[i]() },
   }
 }
@@ -55,19 +74,25 @@ function track(server) {
   return server
 }
 function dispatch(host, req, res) {
-  const url = new URL(req.url || '/', 'http://localhost')
-  let route = host.routes.get('exact:' + url.pathname)
-  if (!route) {
-    let best
-    for (const candidate of host.routes.values()) {
-      if (candidate.kind !== 'prefix') continue
-      if (url.pathname !== candidate.path && !url.pathname.startsWith(candidate.path + '/')) continue
-      if (!best || candidate.path.length > best.path.length) best = candidate
+  let listenerIndex = 0
+  const next = () => {
+    const listener = host.requestListeners[listenerIndex++]
+    if (listener) return Promise.resolve(listener(req, res, next))
+    const url = new URL(req.url || '/', 'http://localhost')
+    let route = host.routes.get('exact:' + url.pathname)
+    if (!route) {
+      let best
+      for (const candidate of host.routes.values()) {
+        if (candidate.kind !== 'prefix') continue
+        if (url.pathname !== candidate.path && !url.pathname.startsWith(candidate.path + '/')) continue
+        if (!best || candidate.path.length > best.path.length) best = candidate
+      }
+      route = best
     }
-    route = best
+    if (!route) { res.writeHead(404); res.end('no route'); return undefined }
+    return Promise.resolve(route.handler(req, res, undefined))
   }
-  if (!route) { res.writeHead(404); res.end('no route'); return }
-  Promise.resolve(route.handler(req, res, undefined)).catch((error) => {
+  return Promise.resolve(next()).catch((error) => {
     if (!res.headersSent) res.writeHead(500)
     res.end(String(error))
   })
@@ -195,8 +220,45 @@ test('parity mode serves the official index rewritten for /legacy/, prebuilt bun
     ])
     assert.deepEqual([...host.upgrades.keys()], ['/legacy/api/remote.mux'])
     assert.ok(host.logs.some((entry) => entry.level === 'info' && entry.message.includes('parity UI for DSH ' + fixture.version)))
+    assert.equal(host.indexTransforms.length, 1)
     server = await startHarness(host)
     const port = server.address().port
+
+    // ?mode=legacy redirects the standard root entry to /legacy/ and preserves a token.
+    const mode = await request(port, '/?mode=legacy')
+    assert.equal(mode.status, 302)
+    assert.equal(mode.headers.location, '/legacy/')
+    const tokenMode = await request(port, '/?token=abc&mode=legacy')
+    assert.equal(tokenMode.status, 302)
+    assert.equal(tokenMode.headers.location, '/legacy/?token=abc')
+    const root = await request(port, '/')
+    assert.equal(root.status, 404)
+    const otherRoute = await request(port, '/settings?mode=legacy')
+    assert.equal(otherRoute.status, 404)
+
+    // The injected index script keeps #legacy and adds ?mode=legacy as a fallback.
+    const rendered = host.indexTransforms[0]('<html><head></head><body></body></html>')
+    const injected = /<script>([\s\S]*?)<\/script>/.exec(rendered)
+    assert.ok(injected, 'expected the redirect script to be injected into <head>')
+    function redirectFor(pathname, search, hash) {
+      let replaced
+      runInNewContext(injected[1], {
+        location: {
+          pathname,
+          search,
+          hash,
+          replace(target) { replaced = target },
+        },
+      })
+      return replaced
+    }
+    assert.equal(redirectFor('/', '?mode=legacy', ''), '/legacy/')
+    assert.equal(redirectFor('/', '?token=abc&mode=legacy', ''), '/legacy/')
+    assert.equal(redirectFor('/', '', '#legacy'), '/legacy/')
+    assert.equal(redirectFor('/', '', '#legacy/'), '/legacy/')
+    assert.equal(redirectFor('/', '', ''), undefined)
+    assert.equal(redirectFor('/legacy/', '?mode=legacy', ''), undefined)
+    assert.equal(redirectFor('/settings', '?mode=legacy', ''), undefined)
 
     const redirect = await request(port, '/legacy')
     assert.equal(redirect.status, 302)

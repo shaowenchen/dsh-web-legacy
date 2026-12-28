@@ -18,6 +18,6 @@ JS 使用 `esbuild` 输出 ES2019；加载 `core-js/stable` 并补齐 `crypto.ra
 
 ## 使用与限制
 
-已有标准界面 Cookie 时直接打开 `/legacy/`；否则访问 `/legacy/?token=<token>` 通过登录页完成 token 交换。运行时新装的客户端插件需要重新运行 `build-legacy.mjs` 才会进入产物；缺失的 bundle 会返回 `legacy bundle not prepared`。没有匹配版本产物时回退到旧极简聊天界面（如存在）。登录依赖根路径 `/?token=`；前缀反代环境请先在标准界面登录。
+已有标准界面 Cookie 时直接打开 `/legacy/`；否则访问 `/legacy/?token=<token>` 通过登录页完成 token 交换。`/?mode=legacy`（以及 `/#legacy`）会把根入口重定向到 `/legacy/`，根路径 `/` 和其它路由保持不变；带 token 时由服务端重定向到 `/legacy/?token=<token>`。运行时新装的客户端插件需要重新运行 `build-legacy.mjs` 才会进入产物；缺失的 bundle 会返回 `legacy bundle not prepared`。没有匹配版本产物时回退到旧极简聊天界面（如存在）。登录依赖根路径 `/?token=`；前缀反代环境请先在标准界面登录。
 
 各版本适配改动记录（每个版本一个文件）：[versions/README.md](./versions/README.md)。

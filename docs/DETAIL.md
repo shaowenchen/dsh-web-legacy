@@ -18,6 +18,6 @@ Artifacts live in `legacy/<dsh-version>/`; several versions can coexist and star
 
 ## Usage and limits
 
-With a standard-UI Cookie open `/legacy/` directly; otherwise `/legacy/?token=<token>` shows a login page that exchanges the token. Client plugins installed at runtime require rebuilding the legacy artifacts; a missing bundle answers `legacy bundle not prepared`. Without a matching artifact the plugin falls back to the old minimal chat UI if present. Login relies on the root `/?token=` exchange; behind a prefix-stripping proxy sign in through the standard UI first.
+With a standard-UI Cookie open `/legacy/` directly; otherwise `/legacy/?token=<token>` shows a login page that exchanges the token. `/?mode=legacy` (and `/#legacy`) redirects the root entry to `/legacy/` while leaving the root `/` and all other routes unchanged; with a token it redirects server-side to `/legacy/?token=<token>`. Client plugins installed at runtime require rebuilding the legacy artifacts; a missing bundle answers `legacy bundle not prepared`. Without a matching artifact the plugin falls back to the old minimal chat UI if present. Login relies on the root `/?token=` exchange; behind a prefix-stripping proxy sign in through the standard UI first.
 
 Per-version adaptation notes (one file per DSH version): [versions/README.md](./versions/README.md) (Chinese).
