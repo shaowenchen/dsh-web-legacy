@@ -28,7 +28,7 @@
 | `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `dca1684ef3a7207d` | 129 / 245 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
-tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。构建到默认的 `legacy/` 目录时，会自动更新插件版本号、这里的版本汇总表、`docs/versions/README.md` 以及各版本记录里的构建元信息；使用 `--no-sync` 可跳过。git tag 不会自动创建或移动，构建后需要提交并打对应 DSH 版本的 tag。
+tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。构建到默认的 `legacy/` 目录时，会自动更新插件版本号、这里的版本汇总表、`docs/versions/README.md` 以及各版本记录里的构建元信息；使用 `--no-sync` 可跳过。同一 DSH 版本的每次更新都重新构建该版本的 `legacy/<dsh-version>/` 目录，并把同名 git tag 移到新提交；出现新的 DSH 版本时，才新建 `legacy/<new-version>/` 目录和对应 tag。构建脚本本身不会自动 commit、push 或移动 tag。
 
 ## 安装
 
@@ -85,6 +85,7 @@ dsh plugin --profile web remove dsh-web-legacy
   ```
 
 - **插件版本与 tag：** 插件包版本和 git tag 与适配的 DSH 版本保持一致，不带 `v` 前缀（例如 `0.4.0-rc.1`）。同一个仓库保存所有已支持版本；每个版本在 `docs/versions/<dsh-version>.md` 有独立适配记录，并在上方汇总表占一行。
+- **同一版本更新：** 针对已适配 DSH 版本的所有修改都构建到原有的 `legacy/<dsh-version>/` 目录，更新后把同名 tag 移到最新提交。只有当 DSH 发布新版本（例如 `0.4.0-rc.2`）时，才新建 `legacy/<new-version>/` 目录和新的同名 tag。
 
 - **多个 DSH 版本：** 安装时指定的版本是插件代码版本，不是 DSH 版本产物。同一个插件安装目录下可以同时保存多个 DSH 版本的产物 `legacy/<dsh-version>/`；插件启动时自动选择与当前运行 DSH 版本匹配的目录。针对每个 DSH 版本运行 `tools/build-legacy.mjs`，输出到同一个 `legacy/` 即可。
 - **同一 profile 内多个插件版本：** 一个 profile 同时只能安装一个版本的 `dsh-web-legacy` 包。需要同时运行两个插件版本时，使用不同的 DSH profile（例如 `--profile web-a` 和 `--profile web-b`）或不同的 DSH 安装。
@@ -135,6 +136,7 @@ node verify-legacy.mjs --version <dsh-version>
 - `--dsh-install` 指向已安装的 `@deepseek-ai/dsh` 包目录（默认取 `DSH_INSTALL_DIR`）。
 - `--profile-dir` 扫描 profile 中已安装的客户端插件（如 `~/.dsh/profiles/web`），可省略。
 - 产物输出到 `--out/<dsh-version>/`；不同版本可以在同一个 `--out` 下并存。
+- 同一版本更新时继续使用该版本已有的产物目录；只有适配的 DSH 版本变化（例如 `0.4.0-rc.2`）时才新增目录和同名 tag。
 - 当 `--out` 是插件默认的 `legacy/` 目录时，构建器会自动更新 `package.json` 版本、README 版本汇总表、`docs/versions` 索引和各版本记录的构建元信息；使用 `--no-sync` 可跳过。
 - 新版本如果缺少 API 或语法支持，修改 `tools/polyfills.js` 或 `tools/transform.mjs`；`tools/verify-legacy.mjs` 会先拦截语法问题。
 - 各版本适配改动记录（每个版本一个文件）：[docs/versions/README.md](./docs/versions/README.md)。

@@ -8,6 +8,12 @@
 | `0.4.0-rc.1` | [0.4.0-rc.1.md](./0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
+## 同版本更新与 tag 规则
+
+- 同一个 DSH 版本的所有改动都构建到同一个 `legacy/<version>/` 目录，不新建额外目录。
+- 每次更新完成后提交改动，并把对应的 `<version>` tag 强制移动到最新提交（例如当前 `0.4.0-rc.1`）。
+- 只有当 DSH 发布新版本（例如 `0.4.0-rc.2`）时，才新建 `legacy/0.4.0-rc.2/` 目录和同名的 `0.4.0-rc.2` tag。
+
 ## 新增或升级 DSH 版本
 
 1. 安装或升级本机 DSH。
@@ -32,7 +38,7 @@ node --test --test-force-exit test/*.test.mjs
 
 4. 构建脚本会自动更新 `package.json` 的 version、README 版本汇总表、`docs/versions/README.md` 和 `docs/versions/<version>.md` 的构建元信息（使用 `--no-sync` 可跳过）。补充 `docs/versions/<version>.md` 中本版本实际新增或调整的适配内容。
 5. 重新加载插件或重启 DSH，并在真机上重新打开 `/legacy/` 验证。
-6. 提交这些改动，并创建或更新与 DSH 版本同名的 git tag（不带 `v` 前缀）。
+6. 提交这些改动，并创建或更新与 DSH 版本同名的 git tag（不带 `v` 前缀）。同一版本更新时复用原目录并移动原 tag；只有 DSH 版本变化时才新建目录和 tag。
 
 如果新版本发现语法/API 缺口：
 

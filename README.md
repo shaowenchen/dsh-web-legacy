@@ -28,7 +28,7 @@ Open `/legacy/` in Safari or any WebView on iOS 14 and later. The root `/` stays
 | `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `dca1684ef3a7207d` | 129 / 245 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
-Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing. Building into the default `legacy/` directory automatically refreshes the package version, these tables, `docs/versions/README.md`, and each `docs/versions/<version>.md` metadata; use `--no-sync` to skip. Git tags are not created or moved automatically; commit and tag the DSH version after a build.
+Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing. Building into the default `legacy/` directory automatically refreshes the package version, these tables, `docs/versions/README.md`, and each `docs/versions/<version>.md` metadata; use `--no-sync` to skip. All updates for one DSH version rebuild that version's `legacy/<dsh-version>/` directory and move the same-version git tag to the new commit; a new DSH version gets a new `legacy/<new-version>/` directory and a new matching tag. The builder itself does not commit, push, or move tags.
 
 ## Install
 
@@ -85,6 +85,7 @@ dsh plugin --profile web remove dsh-web-legacy
   ```
 
 - **Plugin version and tag:** the plugin package version and git tag match the adapted DSH version, without a `v` prefix (for example `0.4.0-rc.1`). One repository holds all supported versions; each version has a `docs/versions/<dsh-version>.md` record and a row in the table above.
+- **Same-version updates:** every change for an already-adapted DSH version is built into that version's existing `legacy/<dsh-version>/` directory, and the matching tag is moved to the new commit after the update. When DSH publishes a newer version (for example `0.4.0-rc.2`), create a new `legacy/<new-version>/` directory and a new tag for it.
 
 - **Multiple DSH versions:** the install spec selects the plugin package revision, not the DSH-versioned artifacts. One plugin installation can hold artifacts for several DSH versions under `legacy/<dsh-version>/`; the plugin selects the one matching the running DSH version at startup. Build each version with `tools/build-legacy.mjs` into the same `legacy/` directory.
 - **Multiple plugin versions in one profile:** a profile can install only one version of the `dsh-web-legacy` package. To run two plugin revisions side by side, use separate DSH profiles (for example `--profile web-a` and `--profile web-b`) or separate DSH installations.
@@ -135,6 +136,7 @@ node verify-legacy.mjs --version <dsh-version>
 - `--dsh-install` points at the installed `@deepseek-ai/dsh` package (defaults to `DSH_INSTALL_DIR`).
 - `--profile-dir` adds client plugins installed in a profile (e.g. `~/.dsh/profiles/web`); optional.
 - Output goes to `--out/<dsh-version>/`; different versions can coexist under the same `--out`.
+- Rebuild the current version's existing directory for every update; add a new directory and tag only when the adapted DSH version changes (for example `0.4.0-rc.2`).
 - When `--out` is the plugin's default `legacy/` directory, the builder automatically updates `package.json` version, the README version tables, the `docs/versions` index, and the per-version build metadata. Use `--no-sync` to skip this.
 - When a new DSH version needs an API or syntax fix, extend `tools/polyfills.js` or `tools/transform.mjs`; `tools/verify-legacy.mjs` blocks syntax problems first.
 - Per-version adaptation notes (one file per DSH version): [docs/versions/README.md](./docs/versions/README.md) (Chinese).
