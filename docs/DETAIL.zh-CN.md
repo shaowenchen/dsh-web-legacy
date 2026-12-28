@@ -6,7 +6,7 @@
 
 - **离线构建**：`tools/build-legacy.mjs` 读取已安装 DSH 的版本、`dsh-web-frontend/dist` 和所有 `dsh.client` 客户端包，把 JS 降到 ES2019、CSS 做旧浏览器回退，写入 `legacy/<dsh-version>/`。每个客户端 bundle 用 IIFE 隔离，避免同页拼接时 helper 名称冲突。
 - **启动**：插件只按运行中的 DSH 版本加载对应 `legacy/<version>/`。缺产物时打印明确警告并回退到旧极简界面；绝不启动 Vite/npm。
-- **请求**：`/legacy/` 转发宿主根 index 并重写 base、注入 polyfill、修复 boot-ready 脚本；`/legacy/plugins/` 提供预构建 bundle/chunks 并回源静态资源；`/legacy/api/` 代理 HTTP/SSE，`/legacy/api/remote.mux` 代理 WebSocket。根路径 `/` 不受影响。
+- **请求**：`/legacy/` 转发宿主根 index 并重写 base、注入 polyfill、修复 boot-ready 脚本；`/legacy/plugins/` 提供预构建 bundle/chunks 并回源静态资源；`/legacy/api/` 代理 HTTP/SSE，`/legacy/api/remote.mux` 代理 WebSocket。根路径 `/` 不受影响。悬浮调试框默认关闭，仅在插件配置 `debugOverlay`（插件 > Web(Legacy) > 设置）开启时注入。
 
 ## Polyfill 与 CSS 回退
 

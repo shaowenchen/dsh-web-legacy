@@ -5,7 +5,7 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { apply } from '../lib/index.js'
+import { apply, Config } from '../lib/index.js'
 
 function createHost() {
   const routes = new Map()
@@ -278,6 +278,7 @@ test('parity mode serves the official index rewritten for /legacy/, prebuilt bun
     assert.ok(!page.body.includes('??='))
     assert.ok(page.body.includes('(globalThis.__DSH_BOOT_READY__ = globalThis.__DSH_BOOT_READY__ || Promise.withResolvers()).resolve()'))
     assert.ok(page.body.indexOf('legacy-polyfills.js') < page.body.indexOf('__bootScript'))
+    assert.ok(!page.body.includes('__DSH_LEGACY_DEBUG__'))
 
     const polyfills = await request(port, '/legacy/assets/legacy-polyfills.js')
     assert.equal(polyfills.status, 200)
@@ -314,6 +315,43 @@ test('parity mode serves the official index rewritten for /legacy/, prebuilt bun
     host.dispose()
     assert.equal(host.routes.size, 0)
     assert.equal(host.upgrades.size, 0)
+  } finally {
+    await close(server)
+    await close(fixture.upstream)
+    if (previousInstall === undefined) delete process.env.DSH_INSTALL_DIR
+    else process.env.DSH_INSTALL_DIR = previousInstall
+    await rm(fixture.root, { recursive: true, force: true })
+  }
+})
+
+test('debug overlay is off by default and follows the volatile plugin config', async () => {
+  const fixture = await prepareFixture()
+  const previousInstall = process.env.DSH_INSTALL_DIR
+  process.env.DSH_INSTALL_DIR = fixture.install
+  let debugEnabled = false
+  const host = createHost()
+  let server
+  try {
+    apply(host.ctx, {
+      legacyDir: fixture.legacyDir,
+      apiBase: 'http://127.0.0.1:' + fixture.upstreamPort,
+      route: '/legacy',
+      debugOverlay: { get: () => debugEnabled },
+    })
+    assert.equal(Config({}).debugOverlay.get(), false)
+    server = await startHarness(host)
+    const port = server.address().port
+
+    const off = await request(port, '/legacy/', { headers: { cookie: 'session=abc' } })
+    assert.equal(off.status, 200)
+    assert.ok(!off.body.includes('dsh-legacy-debug-host'))
+    assert.ok(!off.body.includes('__DSH_LEGACY_DEBUG__'))
+
+    debugEnabled = true
+    const on = await request(port, '/legacy/', { headers: { cookie: 'session=abc' } })
+    assert.equal(on.status, 200)
+    assert.ok(on.body.includes('dsh-legacy-debug-host'))
+    assert.ok(on.body.includes('__DSH_LEGACY_DEBUG__'))
   } finally {
     await close(server)
     await close(fixture.upstream)

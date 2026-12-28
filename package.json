@@ -6,12 +6,14 @@
   "main": "./lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
   "files": [
     "lib/",
+    "client.js",
     "assets/",
     "legacy/",
     "web-legacy/dist/",
@@ -25,6 +27,9 @@
     "LICENSE"
   ],
   "icon": "./icon.svg",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -44,6 +49,15 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
   },
   "scripts": {

@@ -6,7 +6,7 @@ Serves the official DSH Web UI at `/legacy/` for iOS 14 / Safari 14 WebViews, wi
 
 - **Offline build**: `tools/build-legacy.mjs` reads the installed DSH version, `dsh-web-frontend/dist`, and every `dsh.client` package, lowers JS to ES2019, applies CSS fallbacks, and writes `legacy/<dsh-version>/`. Each client bundle is IIFE-isolated so downlevel helper names cannot collide when scripts are concatenated in one page.
 - **Startup**: the plugin selects only the artifact directory matching the running DSH version. A missing artifact logs a clear warning and falls back to the old minimal UI; it never starts Vite/npm.
-- **Requests**: `/legacy/` proxies the host root index and rewrites base/polyfill/boot-ready script; `/legacy/plugins/` serves prebuilt bundles/chunks and proxies static assets; `/legacy/api/` proxies HTTP/SSE; `/legacy/api/remote.mux` proxies the WebSocket mux. The root `/` is untouched.
+- **Requests**: `/legacy/` proxies the host root index and rewrites base/polyfill/boot-ready script; `/legacy/plugins/` serves prebuilt bundles/chunks and proxies static assets; `/legacy/api/` proxies HTTP/SSE; `/legacy/api/remote.mux` proxies the WebSocket mux. The root `/` is untouched. The floating debug overlay is off by default and injected only when the `debugOverlay` plugin setting (Plugins > Web(Legacy) > Settings) is enabled.
 
 ## Polyfills and CSS fallbacks
 

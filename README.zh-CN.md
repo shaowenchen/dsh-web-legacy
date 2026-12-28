@@ -25,7 +25,7 @@
 | DSH 版本 / Git tag | Legacy 产物 | Build ID | 包 / bundle | 说明 |
 | --- | --- | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `b9b6f454bcc20c37` | 128 / 244 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `bd463768a6292bce` | 129 / 245 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
 tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。构建到默认的 `legacy/` 目录时，会自动更新插件版本号、这里的版本汇总表、`docs/versions/README.md` 以及各版本记录里的构建元信息；使用 `--no-sync` 可跳过。git tag 不会自动创建或移动，构建后需要提交并打对应 DSH 版本的 tag。
@@ -94,6 +94,7 @@ dsh plugin --profile web remove dsh-web-legacy
 
 - 打开 `http://<host>:3080/legacy/`。如果已有标准界面的 Cookie 会直接进入；否则访问 `/legacy/?token=<launch token>`，在登录页完成 token 交换后进入 `/legacy/`。
 - 根路径 `/` 保持标准 DSH UI。
+- 悬浮调试框默认**关闭**。在 **插件 > Web(Legacy) > 设置** 中开启 `debugOverlay`，修改后刷新 `/legacy/` 页面。
 - `http://<host>:3080/?mode=legacy`（可同时带 `token=<launch token>`）会重定向到 `/legacy/`；重定向在服务端完成，token 不会在登录前丢失。`/#legacy` 和 `/#legacy/` 也会从根 index 跳转。只匹配根路径 `/`，其它路径和路由不受影响。
 - 产物存放在 `legacy/<dsh-version>/`，插件启动时按 DSH 版本精确选择；同一插件目录下可以同时存在多个版本目录。
 
@@ -114,6 +115,7 @@ dsh plugin --profile web remove dsh-web-legacy
 | `apiPrefix` | `/api` | 上游 API 前缀 |
 | `preserveHost` | `true` | 转发时保留 Host（转发到同一 DSH 时必须保留） |
 | `tlsInsecure` | `false` | 显式 HTTPS 上游是否跳过证书校验 |
+| `debugOverlay` | `false` | 在 `/legacy/` 页面显示悬浮调试框；在 **插件 > Web(Legacy) > 设置** 中切换 |
 | `distDir` | `<package>/web-legacy/dist` | 仅旧极简 UI fallback 使用 |
 
 ## 重新构建 / 适配新 DSH 版本
@@ -153,6 +155,7 @@ node tools/verify-legacy.mjs --version 0.4.0-rc.1
 
 ```
 dsh-web-legacy/
+├── client.js               # 插件页面中的 debugOverlay 设置表单
 ├── lib/index.js            # 插件入口：版本探测、产物选择、路由和 fallback
 ├── lib/legacy.js           # /legacy index 重写、bundle 托管、资源代理
 ├── lib/proxy.js            # /legacy/api HTTP/SSE + WebSocket mux 代理

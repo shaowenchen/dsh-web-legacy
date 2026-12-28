@@ -25,7 +25,7 @@ Open `/legacy/` in Safari or any WebView on iOS 14 and later. The root `/` stays
 | DSH version / Git tag | Legacy artifact | Build ID | Packages / bundles | Notes |
 | --- | --- | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `b9b6f454bcc20c37` | 128 / 244 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `bd463768a6292bce` | 129 / 245 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
 Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing. Building into the default `legacy/` directory automatically refreshes the package version, these tables, `docs/versions/README.md`, and each `docs/versions/<version>.md` metadata; use `--no-sync` to skip. Git tags are not created or moved automatically; commit and tag the DSH version after a build.
@@ -94,6 +94,7 @@ dsh plugin --profile web remove dsh-web-legacy
 
 - Open `http://<host>:3080/legacy/`. A valid standard-UI Cookie enters directly; otherwise open `/legacy/?token=<launch token>`, exchange the token on the login page, and enter `/legacy/`.
 - `/` remains the standard DSH UI.
+- The floating debug overlay is **off by default**. Enable it in **Plugins > Web(Legacy) > Settings** (`debugOverlay`); reload `/legacy/` after changing the setting.
 - `http://<host>:3080/?mode=legacy` (optionally with `token=<launch token>`) redirects to `/legacy/`; the root redirect is server-side, so the token is preserved through the exchange. `/#legacy` and `/#legacy/` also redirect from the index. Only the root path `/` is matched; other paths and routes are untouched.
 - Artifacts live in `legacy/<dsh-version>/`; the plugin selects the exact version at startup. Multiple version directories may coexist in one plugin.
 
@@ -114,6 +115,7 @@ dsh plugin --profile web remove dsh-web-legacy
 | `apiPrefix` | `/api` | Upstream API prefix |
 | `preserveHost` | `true` | Keep the Host header upstream (required when forwarding to the same DSH) |
 | `tlsInsecure` | `false` | Skip TLS verification for an explicit https upstream |
+| `debugOverlay` | `false` | Show the floating debug overlay on `/legacy/`; toggled in **Plugins > Web(Legacy) > Settings** |
 | `distDir` | `<package>/web-legacy/dist` | Old minimal fallback only |
 
 ## Rebuilding / adding a DSH version
@@ -153,6 +155,7 @@ node tools/verify-legacy.mjs --version 0.4.0-rc.1
 
 ```
 dsh-web-legacy/
+├── client.js               # Plugins page settings form for debugOverlay
 ├── lib/index.js            # plugin entry: version detection, artifact selection, routes, fallback
 ├── lib/legacy.js           # /legacy index rewrite, bundle hosting, asset proxy
 ├── lib/proxy.js            # /legacy/api HTTP/SSE + WebSocket mux proxy
