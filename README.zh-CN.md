@@ -18,9 +18,14 @@
 
 ## 安装
 
+<!-- legacy-install-rows:start -->
+### DSH `0.4.0-rc.1`
+
 ```sh
 dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 ```
+
+<!-- legacy-install-rows:end -->
 
 安装后重启 `dsh web`。
 

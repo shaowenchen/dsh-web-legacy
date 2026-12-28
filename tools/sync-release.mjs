@@ -9,6 +9,8 @@ import { legacyViewportScript } from '../lib/viewport.js'
 
 const ROW_START = '<!-- legacy-version-rows:start -->'
 const ROW_END = '<!-- legacy-version-rows:end -->'
+const INSTALL_START = '<!-- legacy-install-rows:start -->'
+const INSTALL_END = '<!-- legacy-install-rows:end -->'
 
 function parseVersion(version) {
   const text = String(version || '').trim().replace(/^v/i, '')
@@ -84,13 +86,13 @@ function scriptIdFor(version, buildId) {
     .slice(0, 8)
 }
 
-function replaceRows(file, rows) {
+function replaceRows(file, rows, startMarker = ROW_START, endMarker = ROW_END) {
   if (!existsSync(file)) return false
   const text = readFileSync(file, 'utf8')
-  const start = text.indexOf(ROW_START)
-  const end = text.indexOf(ROW_END)
+  const start = text.indexOf(startMarker)
+  const end = text.indexOf(endMarker)
   if (start === -1 || end === -1 || end < start) return false
-  const next = text.slice(0, start + ROW_START.length) + '\n' + rows.join('\n') + '\n' + text.slice(end)
+  const next = text.slice(0, start + startMarker.length) + '\n' + rows.join('\n') + '\n' + text.slice(end)
   if (next === text) return false
   writeFileSync(file, next)
   return true
@@ -196,10 +198,20 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
     return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
   })
   const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}.md](./${artifact.version}.md) |`)
+  const installRows = artifacts.flatMap((artifact) => [
+    '### DSH `' + artifact.version + '`',
+    '',
+    '```sh',
+    'dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#' + artifact.version,
+    '```',
+    '',
+  ])
 
   let changed = 0
   if (replaceRows(join(packageRoot, 'README.md'), enRows)) changed++
   if (replaceRows(join(packageRoot, 'README.zh-CN.md'), zhRows)) changed++
+  if (replaceRows(join(packageRoot, 'README.md'), installRows, INSTALL_START, INSTALL_END)) changed++
+  if (replaceRows(join(packageRoot, 'README.zh-CN.md'), installRows, INSTALL_START, INSTALL_END)) changed++
   if (replaceRows(join(packageRoot, 'docs', 'versions', 'README.md'), indexRows)) changed++
   for (const artifact of artifacts) {
     if (ensureVersionDoc(packageRoot, artifact)) changed++

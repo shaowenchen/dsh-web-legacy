@@ -18,9 +18,14 @@ All updates for a DSH version use the same directory and tag. A new DSH version 
 
 ## Install
 
+<!-- legacy-install-rows:start -->
+### DSH `0.4.0-rc.1`
+
 ```sh
 dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 ```
+
+<!-- legacy-install-rows:end -->
 
 Restart `dsh web`.
 
