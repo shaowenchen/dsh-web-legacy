@@ -111,9 +111,9 @@ function setLine(text, prefix, nextLine) {
 
 function ensureVersionDoc(packageRoot, artifact) {
   const { version, manifest } = artifact
-  const dir = join(packageRoot, 'docs', 'versions')
+  const dir = join(packageRoot, version)
   mkdirSync(dir, { recursive: true })
-  const file = join(dir, version + '.md')
+  const file = join(dir, 'README.md')
   const buildId = manifest.buildId || ''
   const target = manifest.target || 'ios14-safari14'
   const generatedAt = manifest.generatedAt || ''
@@ -211,7 +211,7 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
   const enRows = artifacts.map((artifact) => {
     return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
   })
-  const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}.md](./${artifact.version}.md) |`)
+  const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}/README.md](../../${artifact.version}/README.md) |`)
   const installRows = artifacts.flatMap((artifact) => [
     '### DSH `' + artifact.version + '`',
     '',

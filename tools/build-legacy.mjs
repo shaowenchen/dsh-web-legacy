@@ -188,7 +188,9 @@ async function main() {
   const versionDir = join(outRoot, dshVersion)
   const shellOut = join(versionDir, 'shell')
   const pluginsOut = join(versionDir, 'plugins')
-  rmSync(versionDir, { recursive: true, force: true })
+  rmSync(shellOut, { recursive: true, force: true })
+  rmSync(pluginsOut, { recursive: true, force: true })
+  rmSync(join(versionDir, 'manifest.json'), { force: true })
   ensureDir(shellOut)
   ensureDir(pluginsOut)
 
