@@ -1,16 +1,17 @@
 /**
  * dsh-web-legacy — browser half.
  *
- * Registers the Web(Legacy) settings form on the Plugins page. The sliding
- * switch edits the host row's debugOverlay config; the host plugin injects the
- * floating debug overlay into /legacy/ only while that value is true.
+ * Registers the Web(Legacy) settings form on the Plugins page. Toggling the
+ * sliding switch writes the host row's debugOverlay config immediately; the
+ * host plugin injects the floating debug overlay into /legacy/ only while that
+ * value is true.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-web-legacy',
   factory(require) {
     const React = require('react')
     const h = React.createElement
-    const { useCallback, useEffect, useId, useState, useSyncExternalStore } = React
+    const { useCallback, useId, useState, useSyncExternalStore } = React
 
     const NS = 'dshWebLegacy'
     const ENTRY_ID = 'dsh-web-legacy'
@@ -25,7 +26,6 @@ window.__ModuleLoader__.load({
       'config.summary': 'Debug overlay',
       'config.summaryOn': 'Debug overlay: on',
       'config.summaryOff': 'Debug overlay: off',
-      'config.save': 'Save',
       'config.saving': 'Saving…',
       'config.saved': 'Saved',
       'config.failed': 'Failed to save the debug overlay setting',
@@ -43,7 +43,6 @@ window.__ModuleLoader__.load({
       'config.summary': '调试悬浮框',
       'config.summaryOn': '调试悬浮框：开启',
       'config.summaryOff': '调试悬浮框：关闭',
-      'config.save': '保存',
       'config.saving': '保存中…',
       'config.saved': '已保存',
       'config.failed': '保存调试悬浮框设置失败',
@@ -87,15 +86,6 @@ window.__ModuleLoader__.load({
         transform: 'translateX(16px)',
       },
       optionLabel: { fontSize: '13px', color: 'var(--dsw-alias-label-primary, inherit)' },
-      button: {
-        height: '34px',
-        padding: '0 14px',
-        fontSize: '13px',
-        color: 'var(--dsw-alias-label-primary-foreground, #fff)',
-        background: 'var(--dsw-alias-brand-primary, #4d6bfe)',
-        border: 0,
-        borderRadius: 'var(--dsw-radius-md, 6px)',
-      },
       note: { margin: 0, fontSize: '12px', lineHeight: '18px', color: 'var(--dsw-alias-label-secondary, inherit)' },
       error: { margin: 0, fontSize: '12px', lineHeight: '18px', color: 'var(--dsw-alias-state-error-primary, inherit)' },
     }
@@ -104,14 +94,9 @@ window.__ModuleLoader__.load({
       const state = form && form.state
       const value = state && state.value && typeof state.value === 'object' ? state.value : {}
       const saved = value[FIELD] === true
-      const [draft, setDraft] = useState(saved)
       const [busy, setBusy] = useState(false)
       const [status, setStatus] = useState(null)
       const id = useId()
-
-      useEffect(() => {
-        setDraft(saved)
-      }, [saved])
 
       if (view === 'summary') {
         return tt(saved ? 'config.summaryOn' : 'config.summaryOff')
@@ -122,18 +107,18 @@ window.__ModuleLoader__.load({
 
       const writable = Boolean(state && state.writable)
       const loading = Boolean(state && state.status === 'loading')
-      const unchanged = draft === saved
-      const disabled = !writable || busy
-      const save = () => {
-        if (disabled || unchanged) return
+      const disabled = !writable || loading || busy
+      const setEnabled = (next) => {
+        if (disabled) return
         setBusy(true)
         setStatus(null)
         Promise.resolve()
-          .then(() => form.mutate([{ op: 'set', path: [FIELD], value: draft }], state && state.revision))
+          .then(() => form.mutate([{ op: 'set', path: [FIELD], value: next }], state && state.revision))
           .then((ok) => setStatus(ok ? 'saved' : 'error'))
           .catch(() => setStatus('error'))
           .finally(() => setBusy(false))
       }
+      const statusKey = busy ? 'config.saving' : status === 'error' ? 'config.failed' : status === 'saved' ? 'config.saved' : null
 
       return h('div', { style: styles.root },
         h('div', { style: styles.field },
@@ -143,31 +128,22 @@ window.__ModuleLoader__.load({
             h('button', {
               type: 'button',
               role: 'switch',
-              'aria-checked': draft,
+              'aria-checked': saved,
               'aria-labelledby': id,
               'aria-describedby': `${id}-description`,
               disabled,
-              style: { ...styles.switch, ...(draft ? styles.switchOn : {}), ...(disabled ? styles.switchDisabled : {}) },
-              onClick: () => {
-                setDraft(!draft)
-                setStatus(null)
-              },
-            }, h('span', { 'aria-hidden': 'true', style: { ...styles.thumb, ...(draft ? styles.thumbOn : {}) } })),
-            h('span', { style: styles.optionLabel }, tt(draft ? 'config.enabled' : 'config.disabled')),
-            h('button', {
-              type: 'button',
-              disabled: disabled || unchanged,
-              style: { ...styles.button, opacity: disabled || unchanged ? 0.5 : 1, cursor: disabled || unchanged ? 'default' : 'pointer' },
-              onClick: save,
-            }, tt(busy ? 'config.saving' : 'config.save'))),
+              style: { ...styles.switch, ...(saved ? styles.switchOn : {}), ...(disabled ? styles.switchDisabled : {}) },
+              onClick: () => setEnabled(!saved),
+            }, h('span', { 'aria-hidden': 'true', style: { ...styles.thumb, ...(saved ? styles.thumbOn : {}) } })),
+            h('span', { style: styles.optionLabel }, tt(saved ? 'config.enabled' : 'config.disabled'))),
           loading
             ? h('p', { style: styles.note }, tt('config.loading'))
             : writable ? null : h('p', { style: styles.note }, tt('config.readOnly')),
           h('p', { style: styles.note }, tt('config.reloadHint')),
-          status ? h('p', {
+          statusKey ? h('p', {
             role: 'status',
-            style: status === 'error' ? styles.error : styles.note,
-          }, tt(status === 'error' ? 'config.failed' : 'config.saved')) : null))
+            style: statusKey === 'config.failed' ? styles.error : styles.note,
+          }, tt(statusKey)) : null))
     }
 
     function ConfigPage(props) {
