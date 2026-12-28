@@ -1,5 +1,7 @@
 # dsh-web-legacy
 
+[English](./README.md) | 简体中文
+
 在 `/legacy/` 提供 **iOS 14 / Safari 14 可用的 DSH 官方 Web 界面**。它不是手写简化版，而是把**当前 DSH 版本**的官方前端产物（shell + 全部客户端插件 bundle）离线降级编译后由插件托管，因此功能与标准 Web 端一致，并且产物与 DSH 版本一一对应。
 
 ## 工作方式

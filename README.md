@@ -1,5 +1,7 @@
 # dsh-web-legacy
 
+English | [简体中文](./README.zh-CN.md)
+
 Serves the **official DSH Web UI at `/legacy/` for iOS 14 / Safari 14**. It is not a hand-written minimal clone: the running DSH version's official shell and all client plugin bundles are downleveled offline for Safari 14, so `/legacy/` has the same functionality as the standard Web UI and its artifacts are versioned one-to-one with DSH.
 
 ## How it works
