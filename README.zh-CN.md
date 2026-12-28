@@ -14,7 +14,7 @@
 | `0.4.0-rc.1` | `0.4.0-rc.1` | `0.4.0-rc.1/` |
 <!-- legacy-version-rows:end -->
 
-同一 DSH 版本的更新沿用同一个目录和 tag；新的 DSH 版本会新建目录和同名 tag。详见[版本记录](./docs/versions/README.md)。
+同一 DSH 版本的更新沿用同一个目录和 tag；新的 DSH 版本会新建目录和同名 tag。推送到 `master` 后，GitHub Actions 会自动更新对应 tag，也可以在 Actions 中手动运行 **Update version tags**。详见[版本记录](./docs/versions/README.md)。
 
 ## 安装
 

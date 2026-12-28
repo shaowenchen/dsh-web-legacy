@@ -14,7 +14,7 @@ Repository: <https://github.com/shaowenchen/dsh-web-legacy>
 | `0.4.0-rc.1` | `0.4.0-rc.1` | `0.4.0-rc.1/` |
 <!-- legacy-version-rows:end -->
 
-All updates for a DSH version use the same directory and tag. A new DSH version gets a new directory and tag. See [version notes](./docs/versions/README.md).
+All updates for a DSH version use the same directory and tag. A new DSH version gets a new directory and tag. Pushing to `master` updates the matching tag through GitHub Actions; manual runs of **Update version tags** are also available. See [version notes](./docs/versions/README.md).
 
 ## Install
 

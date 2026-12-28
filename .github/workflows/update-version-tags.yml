@@ -1,0 +1,99 @@
+name: Update version tags
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version directory/tag, e.g. 0.4.0-rc.1. Leave empty to sync all version directories.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-version-tags
+  cancel-in-progress: false
+
+jobs:
+  update-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Move matching tags to this commit
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          version_re='^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9._-]+)?$'
+          candidates=""
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "${INPUT_VERSION:-}" ]; then
+              candidates="$INPUT_VERSION"
+            else
+              candidates=$(find . -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | grep -E "$version_re" | sort || true)
+            fi
+          else
+            if [ -z "${BEFORE_SHA:-}" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+              changed=$(git ls-tree -d --name-only "$HEAD_SHA")
+            else
+              changed=$(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" 2>/dev/null || git ls-tree -d --name-only "$HEAD_SHA")
+            fi
+            candidates=$(printf '%s\n' "$changed" | awk -F/ 'NF {print $1}' | sort -u)
+            if ! printf '%s\n' "$candidates" | grep -Eq "$version_re"; then
+              candidates=$(node -p "require('./package.json').version")
+            else
+              candidates=$(printf '%s\n' "$candidates" | grep -E "$version_re" | sort -u)
+            fi
+          fi
+
+          if [ -z "${candidates:-}" ]; then
+            echo "No version directory to sync."
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "${INPUT_VERSION:-}" ]; then
+            if [ ! -d "$INPUT_VERSION" ] || [ ! -f "$INPUT_VERSION/manifest.json" ]; then
+              echo "::error::Version directory $INPUT_VERSION with manifest.json was not found."
+              exit 1
+            fi
+          fi
+
+          synced=0
+          while IFS= read -r version; do
+            [ -z "$version" ] && continue
+            if ! printf '%s' "$version" | grep -Eq "$version_re"; then
+              echo "skip $version: not a version directory name"
+              continue
+            fi
+            if [ ! -d "$version" ] || [ ! -f "$version/manifest.json" ]; then
+              echo "skip $version: directory or manifest.json is missing at $HEAD_SHA"
+              continue
+            fi
+            target=$(git rev-parse -q --verify "refs/tags/$version^{}" 2>/dev/null || true)
+            if [ "$target" = "$HEAD_SHA" ]; then
+              echo "tag $version already points to $HEAD_SHA"
+              continue
+            fi
+            echo "moving tag $version -> $HEAD_SHA"
+            git tag -f -a "$version" -m "Web(Legacy) for DSH $version"
+            git push --force origin "refs/tags/$version"
+            synced=$((synced + 1))
+          done <<< "$candidates"
+          echo "Updated $synced tag(s)."
