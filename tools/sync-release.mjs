@@ -190,12 +190,10 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
   }
 
   const zhRows = artifacts.map((artifact) => {
-    const stats = artifact.manifest.stats || {}
-    return `| \`${artifact.version}\` | \`legacy/${artifact.version}/\` | \`${artifact.manifest.buildId || ''}\` | ${stats.pluginPackages || 0} / ${stats.pluginFiles || 0} | [适配记录](./docs/versions/${artifact.version}.md) |`
+    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`legacy/${artifact.version}/\` |`
   })
   const enRows = artifacts.map((artifact) => {
-    const stats = artifact.manifest.stats || {}
-    return `| \`${artifact.version}\` | \`legacy/${artifact.version}/\` | \`${artifact.manifest.buildId || ''}\` | ${stats.pluginPackages || 0} / ${stats.pluginFiles || 0} | [adaptation notes](./docs/versions/${artifact.version}.md) |`
+    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`legacy/${artifact.version}/\` |`
   })
   const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}.md](./${artifact.version}.md) |`)
 
