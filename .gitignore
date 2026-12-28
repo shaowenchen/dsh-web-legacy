@@ -1,7 +1,7 @@
 node_modules/
 web-legacy/node_modules/
 web-legacy/.npm-cache/
-legacy/
+/[0-9]*.[0-9]*.[0-9]*/
 .verify-*/
 .verify-*.log
 .verify-*.mjs

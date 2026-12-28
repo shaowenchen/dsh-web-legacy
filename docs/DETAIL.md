@@ -4,7 +4,7 @@ Serves the official DSH Web UI at `/legacy/` for iOS 14 / Safari 14 WebViews, wi
 
 ## How it works
 
-- **Offline build**: `tools/build-legacy.mjs` reads the installed DSH version, `dsh-web-frontend/dist`, and every `dsh.client` package, lowers JS to ES2019, applies CSS fallbacks, and writes `legacy/<dsh-version>/`. Each client bundle is IIFE-isolated so downlevel helper names cannot collide when scripts are concatenated in one page.
+- **Offline build**: `tools/build-legacy.mjs` reads the installed DSH version, `dsh-web-frontend/dist`, and every `dsh.client` package, lowers JS to ES2019, applies CSS fallbacks, and writes `<dsh-version>/` at the repository root. Each client bundle is IIFE-isolated so downlevel helper names cannot collide when scripts are concatenated in one page.
 - **Startup**: the plugin selects only the artifact directory matching the running DSH version. A missing artifact logs a clear warning and falls back to the old minimal UI; it never starts Vite/npm.
 - **Requests**: `/legacy/` proxies the host root index and rewrites base/polyfill/boot-ready script; `/legacy/plugins/` serves prebuilt bundles/chunks and proxies static assets; `/legacy/api/` proxies HTTP/SSE; `/legacy/api/remote.mux` proxies the WebSocket mux. The root `/` is untouched. The floating debug overlay is off by default and injected only when the `debugOverlay` plugin setting (Plugins > Web(Legacy) > Settings) is enabled.
 
@@ -14,7 +14,7 @@ JS is emitted at ES2019; `core-js/stable` loaded first plus custom `crypto.rando
 
 ## Multiple versions
 
-Artifacts live in `legacy/<dsh-version>/`; several versions can coexist and startup picks the exact match. Run `tools/build-legacy.mjs` for each DSH version to add or refresh a matching directory.
+Artifacts live in `<dsh-version>/` at the repository root; several versions can coexist and startup picks the exact match. Run `tools/build-legacy.mjs` for each DSH version to add or refresh a matching directory.
 
 ## Usage and limits
 

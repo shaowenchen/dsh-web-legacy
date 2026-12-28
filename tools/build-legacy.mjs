@@ -33,7 +33,7 @@ function parseArgs(argv) {
   const args = {
     dshInstall: process.env.DSH_INSTALL_DIR || '',
     profileDir: process.env.DSH_PROFILE_DIR || '',
-    out: join(packageRoot, 'legacy'),
+    out: packageRoot,
     skipProfile: false,
     noSync: false,
     quiet: false,
@@ -316,7 +316,7 @@ async function main() {
   writeFileSync(join(versionDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   log('built DSH ' + dshVersion + ' -> ' + versionDir + ' (build ' + buildId + ', ' + ((Date.now() - startedAt) / 1000).toFixed(1) + 's)')
   log('stats: ' + JSON.stringify(stats))
-  if (!args.noSync && resolve(outRoot) === resolve(packageRoot, 'legacy')) {
+  if (!args.noSync && resolve(outRoot) === resolve(packageRoot)) {
     syncReleaseMetadata({ outRoot, packageRoot, log })
   }
 }

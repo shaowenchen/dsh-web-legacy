@@ -11,7 +11,7 @@
 | DSH 版本 | 插件版本 / Git tag | Legacy 目录 |
 | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` |
+| `0.4.0-rc.1` | `0.4.0-rc.1` | `0.4.0-rc.1/` |
 <!-- legacy-version-rows:end -->
 
 同一 DSH 版本的更新沿用同一个目录和 tag；新的 DSH 版本会新建目录和同名 tag。详见[版本记录](./docs/versions/README.md)。
@@ -24,7 +24,7 @@ dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 
 安装后重启 `dsh web`。
 
-仓库只包含源码和离线构建工具，安装后需要构建 `legacy/<version>/`：
+仓库只包含源码和离线构建工具，安装后需要构建 `<version>/`：
 
 ```sh
 cd <plugin-dir>/tools
@@ -32,7 +32,7 @@ npm ci
 node build-legacy.mjs \
   --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
   --profile-dir "$HOME/.dsh/profiles/web" \
-  --out "$PWD/../legacy"
+  --out "$PWD/.."
 node verify-legacy.mjs --version 0.4.0-rc.1
 ```
 
@@ -54,7 +54,7 @@ node verify-legacy.mjs --version 0.4.0-rc.1
 
 | 字段 | 默认值 | 说明 |
 |---|---|---|
-| `legacyDir` | `<package>/legacy` | 版本化 legacy 产物目录 |
+| `legacyDir` | `<package>` | 版本化 legacy 产物目录根 |
 | `route` | `/legacy` | legacy 路由前缀 |
 | `apiBase` | 本机 DSH 监听地址 | index、API 和资源的转发上游 |
 | `apiPrefix` | `/api` | 上游 API 前缀 |

@@ -11,7 +11,7 @@ Repository: <https://github.com/shaowenchen/dsh-web-legacy>
 | DSH version | Plugin version / Git tag | Legacy directory |
 | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` |
+| `0.4.0-rc.1` | `0.4.0-rc.1` | `0.4.0-rc.1/` |
 <!-- legacy-version-rows:end -->
 
 All updates for a DSH version use the same directory and tag. A new DSH version gets a new directory and tag. See [version notes](./docs/versions/README.md).
@@ -24,7 +24,7 @@ dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 
 Restart `dsh web`.
 
-The repository contains source and the offline builder; build `legacy/<version>/` after installing:
+The repository contains source and the offline builder; build `<version>/` after installing:
 
 ```sh
 cd <plugin-dir>/tools
@@ -32,7 +32,7 @@ npm ci
 node build-legacy.mjs \
   --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
   --profile-dir "$HOME/.dsh/profiles/web" \
-  --out "$PWD/../legacy"
+  --out "$PWD/.."
 node verify-legacy.mjs --version 0.4.0-rc.1
 ```
 
@@ -54,7 +54,7 @@ node verify-legacy.mjs --version 0.4.0-rc.1
 
 | Field | Default | Meaning |
 |---|---|---|
-| `legacyDir` | `<package>/legacy` | Versioned legacy artifacts |
+| `legacyDir` | `<package>` | Versioned legacy artifact directories |
 | `route` | `/legacy` | Legacy route prefix |
 | `apiBase` | local DSH listener | Upstream origin for index/API/assets |
 | `apiPrefix` | `/api` | Upstream API prefix |

@@ -1,4 +1,4 @@
-// Synchronize release metadata from the versioned legacy/<dsh-version>/
+// Synchronize release metadata from the versioned <dsh-version>/
 // artifacts: package.json version, README version tables, the docs/versions
 // index, and each per-version record's build metadata.
 import { createHash } from 'node:crypto'
@@ -124,7 +124,7 @@ function ensureVersionDoc(packageRoot, artifact) {
       'node build-legacy.mjs \\',
       '  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \\',
       '  --profile-dir "$HOME/.dsh/profiles/web" \\',
-      '  --out "$PWD/../legacy"',
+      '  --out "$PWD/.."',
       'node verify-legacy.mjs --version ' + version,
       '```',
     ].join('\n')
@@ -133,7 +133,7 @@ function ensureVersionDoc(packageRoot, artifact) {
       '',
       '- 适配时间：' + today,
       '- 插件版本 / Git tag：`' + version + '`',
-      '- 产物目录：`legacy/' + version + '/`（本地构建输出，未纳入 Git）',
+      '- 产物目录：`' + version + '/`（本地构建输出，未纳入 Git）',
       '- buildId：`' + buildId + '`',
       '- target：`' + target + '`',
       '- 生成时间：`' + generatedAt + '`',
@@ -163,7 +163,7 @@ function ensureVersionDoc(packageRoot, artifact) {
   const text = readFileSync(file, 'utf8')
   let next = text
   next = setLine(next, '- 插件版本 / Git tag：', '- 插件版本 / Git tag：`' + version + '`')
-  next = setLine(next, '- 产物目录：', '- 产物目录：`legacy/' + version + '/`（本地构建输出，未纳入 Git）')
+  next = setLine(next, '- 产物目录：', '- 产物目录：`' + version + '/`（本地构建输出，未纳入 Git）')
   next = setLine(next, '- buildId：', '- buildId：`' + buildId + '`')
   next = setLine(next, '- target：', '- target：`' + target + '`')
   next = setLine(next, '- 生成时间：', '- 生成时间：`' + generatedAt + '`')
@@ -190,10 +190,10 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
   }
 
   const zhRows = artifacts.map((artifact) => {
-    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`legacy/${artifact.version}/\` |`
+    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
   })
   const enRows = artifacts.map((artifact) => {
-    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`legacy/${artifact.version}/\` |`
+    return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
   })
   const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}.md](./${artifact.version}.md) |`)
 

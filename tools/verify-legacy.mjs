@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Offline validation of a built legacy/<dsh-version> artifact directory.
+// Offline validation of a built <dsh-version> artifact directory.
 //
 // Usage:
 //   node tools/verify-legacy.mjs [--legacy-dir <dir>] [--version <dsh-version>]
@@ -12,7 +12,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const packageRoot = resolve(here, '..')
 
 function parseArgs(argv) {
-  const args = { legacyDir: join(packageRoot, 'legacy'), version: process.env.DSH_VERSION || '' }
+  const args = { legacyDir: packageRoot, version: process.env.DSH_VERSION || '' }
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--legacy-dir') args.legacyDir = argv[++i]
     else if (argv[i] === '--version') args.version = argv[++i]
