@@ -25,7 +25,7 @@
 | DSH 版本 / Git tag | Legacy 产物 | Build ID | 包 / bundle | 说明 |
 | --- | --- | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `bd463768a6292bce` | 129 / 245 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `dca1684ef3a7207d` | 129 / 245 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
 tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。构建到默认的 `legacy/` 目录时，会自动更新插件版本号、这里的版本汇总表、`docs/versions/README.md` 以及各版本记录里的构建元信息；使用 `--no-sync` 可跳过。git tag 不会自动创建或移动，构建后需要提交并打对应 DSH 版本的 tag。

@@ -25,7 +25,7 @@ Open `/legacy/` in Safari or any WebView on iOS 14 and later. The root `/` stays
 | DSH version / Git tag | Legacy artifact | Build ID | Packages / bundles | Notes |
 | --- | --- | --- | --- | --- |
 <!-- legacy-version-rows:start -->
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `bd463768a6292bce` | 129 / 245 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `dca1684ef3a7207d` | 129 / 245 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
 <!-- legacy-version-rows:end -->
 
 Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing. Building into the default `legacy/` directory automatically refreshes the package version, these tables, `docs/versions/README.md`, and each `docs/versions/<version>.md` metadata; use `--no-sync` to skip. Git tags are not created or moved automatically; commit and tag the DSH version after a build.
