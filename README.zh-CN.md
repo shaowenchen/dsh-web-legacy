@@ -24,9 +24,11 @@
 
 | DSH 版本 / Git tag | Legacy 产物 | Build ID | 包 / bundle | 说明 |
 | --- | --- | --- | --- | --- |
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `aaa342c219943ead` | 127 / 243 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
+<!-- legacy-version-rows:start -->
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `b9b6f454bcc20c37` | 128 / 244 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
+<!-- legacy-version-rows:end -->
 
-tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。
+tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。构建到默认的 `legacy/` 目录时，会自动更新插件版本号、这里的版本汇总表、`docs/versions/README.md` 以及各版本记录里的构建元信息；使用 `--no-sync` 可跳过。git tag 不会自动创建或移动，构建后需要提交并打对应 DSH 版本的 tag。
 
 ## 安装
 
@@ -130,6 +132,7 @@ node verify-legacy.mjs --version <dsh-version>
 - `--dsh-install` 指向已安装的 `@deepseek-ai/dsh` 包目录（默认取 `DSH_INSTALL_DIR`）。
 - `--profile-dir` 扫描 profile 中已安装的客户端插件（如 `~/.dsh/profiles/web`），可省略。
 - 产物输出到 `--out/<dsh-version>/`；不同版本可以在同一个 `--out` 下并存。
+- 当 `--out` 是插件默认的 `legacy/` 目录时，构建器会自动更新 `package.json` 版本、README 版本汇总表、`docs/versions` 索引和各版本记录的构建元信息；使用 `--no-sync` 可跳过。
 - 新版本如果缺少 API 或语法支持，修改 `tools/polyfills.js` 或 `tools/transform.mjs`；`tools/verify-legacy.mjs` 会先拦截语法问题。
 - 各版本适配改动记录（每个版本一个文件）：[docs/versions/README.md](./docs/versions/README.md)。
 

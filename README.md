@@ -24,9 +24,11 @@ Open `/legacy/` in Safari or any WebView on iOS 14 and later. The root `/` stays
 
 | DSH version / Git tag | Legacy artifact | Build ID | Packages / bundles | Notes |
 | --- | --- | --- | --- | --- |
-| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `aaa342c219943ead` | 127 / 243 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
+<!-- legacy-version-rows:start -->
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `b9b6f454bcc20c37` | 128 / 244 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
+<!-- legacy-version-rows:end -->
 
-Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing.
+Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing. Building into the default `legacy/` directory automatically refreshes the package version, these tables, `docs/versions/README.md`, and each `docs/versions/<version>.md` metadata; use `--no-sync` to skip. Git tags are not created or moved automatically; commit and tag the DSH version after a build.
 
 ## Install
 
@@ -130,6 +132,7 @@ node verify-legacy.mjs --version <dsh-version>
 - `--dsh-install` points at the installed `@deepseek-ai/dsh` package (defaults to `DSH_INSTALL_DIR`).
 - `--profile-dir` adds client plugins installed in a profile (e.g. `~/.dsh/profiles/web`); optional.
 - Output goes to `--out/<dsh-version>/`; different versions can coexist under the same `--out`.
+- When `--out` is the plugin's default `legacy/` directory, the builder automatically updates `package.json` version, the README version tables, the `docs/versions` index, and the per-version build metadata. Use `--no-sync` to skip this.
 - When a new DSH version needs an API or syntax fix, extend `tools/polyfills.js` or `tools/transform.mjs`; `tools/verify-legacy.mjs` blocks syntax problems first.
 - Per-version adaptation notes (one file per DSH version): [docs/versions/README.md](./docs/versions/README.md) (Chinese).
 

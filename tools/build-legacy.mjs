@@ -17,13 +17,14 @@
 //
 // Usage:
 //   node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>]
-//                               [--out <dir>] [--skip-profile] [--quiet]
+//                               [--out <dir>] [--skip-profile] [--no-sync] [--quiet]
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as esbuild from 'esbuild'
 import { transformCssText, transformJsSource } from './transform.mjs'
+import { syncReleaseMetadata } from './sync-release.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const packageRoot = resolve(here, '..')
@@ -34,6 +35,7 @@ function parseArgs(argv) {
     profileDir: process.env.DSH_PROFILE_DIR || '',
     out: join(packageRoot, 'legacy'),
     skipProfile: false,
+    noSync: false,
     quiet: false,
   }
   for (let i = 0; i < argv.length; i++) {
@@ -42,9 +44,10 @@ function parseArgs(argv) {
     else if (arg === '--profile-dir') args.profileDir = argv[++i] || ''
     else if (arg === '--out') args.out = argv[++i] || ''
     else if (arg === '--skip-profile') args.skipProfile = true
+    else if (arg === '--no-sync') args.noSync = true
     else if (arg === '--quiet') args.quiet = true
     else if (arg === '--help' || arg === '-h') {
-      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--quiet]')
+      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--no-sync] [--quiet]')
       process.exit(0)
     } else {
       throw new Error('unknown argument: ' + arg)
@@ -313,6 +316,9 @@ async function main() {
   writeFileSync(join(versionDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   log('built DSH ' + dshVersion + ' -> ' + versionDir + ' (build ' + buildId + ', ' + ((Date.now() - startedAt) / 1000).toFixed(1) + 's)')
   log('stats: ' + JSON.stringify(stats))
+  if (!args.noSync && resolve(outRoot) === resolve(packageRoot, 'legacy')) {
+    syncReleaseMetadata({ outRoot, packageRoot, log })
+  }
 }
 
 main().catch((error) => {
