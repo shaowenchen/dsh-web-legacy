@@ -20,6 +20,14 @@ Open `/legacy/` in Safari or any WebView on iOS 14 and later. The root `/` stays
 | Plugin startup | Reads the running DSH version (the `@deepseek-ai/dsh-app-boot` package version) and selects only `legacy/<version>/`. Missing version -> clear warning and fallback to the old minimal UI if present, otherwise no routes. Never starts Vite/npm |
 | Request time | `/legacy/` proxies the host's root index and rewrites base/polyfill/READY script; `/legacy/plugins/` serves prebuilt shell plugin bundles/chunks (static assets fetched from the host); `/legacy/api/` proxies HTTP/SSE; `/legacy/api/remote.mux` proxies the WebSocket mux. The root `/` is untouched |
 
+## Supported versions
+
+| DSH version / Git tag | Legacy artifact | Build ID | Packages / bundles | Notes |
+| --- | --- | --- | --- | --- |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `aaa342c219943ead` | 127 / 243 | [adaptation notes](./docs/versions/0.4.0-rc.1.md) |
+
+Tags contain source and the offline builder only; build the matching `legacy/<dsh-version>/` artifact locally after installing.
+
 ## Install
 
 Install from GitHub (default `master` branch):
@@ -69,14 +77,16 @@ dsh plugin --profile web remove dsh-web-legacy
 - **Pin a plugin revision:** `dsh plugin` forwards to pnpm, so a GitHub install accepts a git tag or commit after `#`:
 
   ```sh
-  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#v0.1.0
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
   # or pin an exact commit
   dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#<commit>
   ```
 
+- **Plugin version and tag:** the plugin package version and git tag match the adapted DSH version, without a `v` prefix (for example `0.4.0-rc.1`). One repository holds all supported versions; each version has a `docs/versions/<dsh-version>.md` record and a row in the table above.
+
 - **Multiple DSH versions:** the install spec selects the plugin package revision, not the DSH-versioned artifacts. One plugin installation can hold artifacts for several DSH versions under `legacy/<dsh-version>/`; the plugin selects the one matching the running DSH version at startup. Build each version with `tools/build-legacy.mjs` into the same `legacy/` directory.
 - **Multiple plugin versions in one profile:** a profile can install only one version of the `dsh-web-legacy` package. To run two plugin revisions side by side, use separate DSH profiles (for example `--profile web-a` and `--profile web-b`) or separate DSH installations.
-- The current package version is `0.1.0`; its `engines.dsh` range is `>=0.4.0-rc.1 <1.0.0`.
+- The current package version is `0.4.0-rc.1`; its `engines.dsh` range is `>=0.4.0-rc.1 <1.0.0`.
 
 ## Usage
 

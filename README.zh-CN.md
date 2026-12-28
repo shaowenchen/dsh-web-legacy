@@ -20,6 +20,14 @@
 | 插件启动 | 读取正在运行的 DSH 版本（`@deepseek-ai/dsh-app-boot` 的版本），只选择 `legacy/<version>/`。版本目录缺失时打印明确警告，并在存在旧极简 UI 时回退；绝不启动 Vite/npm |
 | 请求阶段 | `/legacy/` 代理宿主 index 并重写 base、polyfill 和 READY 脚本；`/legacy/plugins/` 提供预构建的 shell 插件 bundle/chunk（静态资源从宿主获取）；`/legacy/api/` 代理 HTTP/SSE；`/legacy/api/remote.mux` 代理 WebSocket。根路径 `/` 不受影响 |
 
+## 支持版本
+
+| DSH 版本 / Git tag | Legacy 产物 | Build ID | 包 / bundle | 说明 |
+| --- | --- | --- | --- | --- |
+| `0.4.0-rc.1` | `legacy/0.4.0-rc.1/` | `aaa342c219943ead` | 127 / 243 | [适配记录](./docs/versions/0.4.0-rc.1.md) |
+
+tag 只包含源码和离线构建工具；安装后需要在本地构建对应的 `legacy/<dsh-version>/` 产物。
+
 ## 安装
 
 从 GitHub 安装（默认使用 `master` 分支）：
@@ -69,14 +77,16 @@ dsh plugin --profile web remove dsh-web-legacy
 - **固定插件版本：** `dsh plugin` 会把参数转发给 pnpm，所以 GitHub 地址可以用 `#` 追加 git tag 或 commit：
 
   ```sh
-  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#v0.1.0
+  dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
   # 或固定到具体 commit
   dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#<commit>
   ```
 
+- **插件版本与 tag：** 插件包版本和 git tag 与适配的 DSH 版本保持一致，不带 `v` 前缀（例如 `0.4.0-rc.1`）。同一个仓库保存所有已支持版本；每个版本在 `docs/versions/<dsh-version>.md` 有独立适配记录，并在上方汇总表占一行。
+
 - **多个 DSH 版本：** 安装时指定的版本是插件代码版本，不是 DSH 版本产物。同一个插件安装目录下可以同时保存多个 DSH 版本的产物 `legacy/<dsh-version>/`；插件启动时自动选择与当前运行 DSH 版本匹配的目录。针对每个 DSH 版本运行 `tools/build-legacy.mjs`，输出到同一个 `legacy/` 即可。
 - **同一 profile 内多个插件版本：** 一个 profile 同时只能安装一个版本的 `dsh-web-legacy` 包。需要同时运行两个插件版本时，使用不同的 DSH profile（例如 `--profile web-a` 和 `--profile web-b`）或不同的 DSH 安装。
-- 当前插件包版本是 `0.1.0`，`engines.dsh` 范围是 `>=0.4.0-rc.1 <1.0.0`。
+- 当前插件包版本是 `0.4.0-rc.1`，`engines.dsh` 范围是 `>=0.4.0-rc.1 <1.0.0`。
 
 ## 使用
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-legacy",
-  "version": "0.1.0",
+  "version": "0.4.0-rc.1",
   "description": "Serves an offline-built Safari 14 / iOS 14 compatible DSH frontend at /legacy/ and forwards /legacy-api (HTTP, SSE, WebSocket) to DSH or a configured bridge port.",
   "type": "module",
   "main": "./lib/index.js",
