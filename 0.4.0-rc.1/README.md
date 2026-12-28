@@ -71,11 +71,11 @@
 - 新增 [lib/debug-overlay.js](../../lib/debug-overlay.js)：
   - 默认关闭；在插件配置 `debugOverlay` 中开启，修改后刷新 legacy 页面生效。
   - 新增 [client.js](../../client.js) 注册插件设置页，可在 **插件 > Web(Legacy) > 设置** 中切换该开关。
-  - 悬浮框样式与交互对齐 `dsh-tasks` 悬浮面板：胶囊/圆形 FAB、数量徽标、圆角卡片、可拖拽标题栏，复制/清空/固定/收起操作位于标题栏右上角图标按钮，默认位于任务悬浮按钮上方。
+  - 悬浮框样式与交互对齐 `dsh-tasks` 悬浮面板：胶囊/圆形 FAB、数量徽标、圆角卡片、可拖拽标题栏，固定/收起操作位于标题栏右上角图标按钮，复制/清空为面板内的文字按钮，默认位于任务悬浮按钮上方。
   - 未固定时展开 10 秒后自动最小化；固定图标可保持展开并记住状态。
   - 面板信息按行对齐：`DSH` / `Build` / `Script` / `URL` 各占一行，每条错误按 `Time` / `Type` / `Message` 分行对齐。
   - 右下角可拖拽的 bug 图标，默认折叠、记住位置、展开时右对齐。
-  - 图标按钮的标题/无障碍标签：`Copy`、`Clear`、`Pin open`、`Collapse`；Copy 成功后自动折叠。
+  - 固定/收起图标按钮的标题/无障碍标签：`Pin open`、`Collapse`；Copy 成功后自动折叠。
   - 捕获 JS 错误、未处理 Promise 拒绝、资源加载失败、`console.error`、fetch 失败和 WebSocket 异常。
   - 页面处于后台或离线时忽略 WebSocket `1006` 关闭，避免移动端切换应用或网络切换产生误报。
   - 过滤侧边栏会话释放竞态和正常 `AbortError` 请求取消。
