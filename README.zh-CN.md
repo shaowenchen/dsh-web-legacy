@@ -29,7 +29,7 @@ dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 
 安装后重启 `dsh web`。
 
-仓库只包含源码和离线构建工具，安装后需要构建 `<version>/`：
+对应的 `<version>/` 目录已包含在 tag 和仓库中；需要刷新客户端插件时再重新构建：
 
 ```sh
 cd <plugin-dir>/tools

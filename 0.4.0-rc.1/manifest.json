@@ -1,0 +1,1064 @@
+{
+  "schemaVersion": 1,
+  "dshVersion": "0.4.0-rc.1",
+  "buildId": "b593dbf4dc1655cf",
+  "target": "ios14-safari14",
+  "generatedAt": "2026-12-28T04:58:33.441Z",
+  "shell": {
+    "dir": "shell",
+    "polyfills": "assets/legacy-polyfills.js",
+    "files": [
+      "apple-touch-icon.png",
+      "assets/fonts/Montserrat-OFL.txt",
+      "assets/fonts/montserrat-light-Cvd2VjE_.woff2",
+      "assets/fonts/montserrat-medium-B4OyO9CN.woff2",
+      "assets/fonts/montserrat-regular-DYep38cA.woff2",
+      "assets/index-B-Ft6Qw2.css",
+      "assets/index-BhM5BQUM.js",
+      "assets/index-BhM5BQUM.js.map",
+      "favicon-dark.svg",
+      "favicon.svg",
+      "icon-192.png",
+      "icon-512.png",
+      "icon-maskable-512.png",
+      "index.html",
+      "manifest.webmanifest"
+    ]
+  },
+  "plugins": {
+    "@deepseek-ai/dsh-api-gateway": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.browser.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-job-controller": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-remote-access": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-remotes": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-session-controller": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-terminal-controller": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-workspace-controller": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-api-workspace-files": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-app-cast": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-commands": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.browser.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-file-upload": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-hmr": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-input-trigger": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-locale": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-modules": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-product-analytics": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-remote-connection": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-resources": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-script-realm": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-script-realm-iframe": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-shortcuts": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-account-notifications": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-action-cards": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-agent-preset": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-agent-team": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-approval": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-attachment": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-brand-official": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-chat": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-code-viewer": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.code-viewer.js",
+        "client.codemirror-autocomplete.js",
+        "client.diff.js",
+        "client.lang-cpp.js",
+        "client.lang-css.js",
+        "client.lang-go.js",
+        "client.lang-html.js",
+        "client.lang-java.js",
+        "client.lang-javascript.js",
+        "client.lang-json.js",
+        "client.lang-less.js",
+        "client.lang-markdown.js",
+        "client.lang-php.js",
+        "client.lang-python.js",
+        "client.lang-rust.js",
+        "client.lang-sass.js",
+        "client.lang-sql.js",
+        "client.lang-vue.js",
+        "client.lang-xml.js",
+        "client.lang-yaml.js",
+        "client.lezer-lr.js",
+        "client.mode-clike.js",
+        "client.mode-clojure.js",
+        "client.mode-cmake.js",
+        "client.mode-erlang.js",
+        "client.mode-groovy.js",
+        "client.mode-haskell.js",
+        "client.mode-http.js",
+        "client.mode-julia.js",
+        "client.mode-lua.js",
+        "client.mode-mllike.js",
+        "client.mode-perl.js",
+        "client.mode-powershell.js",
+        "client.mode-properties.js",
+        "client.mode-protobuf.js",
+        "client.mode-r.js",
+        "client.mode-ruby.js",
+        "client.mode-shell.js",
+        "client.mode-stex.js",
+        "client.mode-swift.js",
+        "client.mode-toml.js",
+        "client.mode-vb.js",
+        "client.mode-verilog.js",
+        "client.rolldown-runtime.js"
+      ]
+    },
+    "@deepseek-ai/dsh-client-ui-commands": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-connector-account": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-connectors": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-context-menu": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-conversation": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-cordis": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-creation-recommendations": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-deliverables": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-device-info": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-directory-picker-browse": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-directory-picker-native": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-dockkit": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-entry-customization": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-exec-host": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-file-actions": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-file-drag": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-goal": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-input-trigger": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-jobs": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-layout": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-message-feedback": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-model-selection": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-office-frame-forwarding": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-open-in-app": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-permission-presets": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-plan": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-plugin-manager": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-plugin-market": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-plugin-recommendations": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-primitives": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.asciidoc.js",
+        "client.bat.js",
+        "client.bibtex.js",
+        "client.c.js",
+        "client.clojure.js",
+        "client.cmake.js",
+        "client.cpp.js",
+        "client.csharp.js",
+        "client.css.js",
+        "client.csv.js",
+        "client.dart.js",
+        "client.diff.js",
+        "client.dotenv.js",
+        "client.elixir.js",
+        "client.erlang.js",
+        "client.fish.js",
+        "client.fsharp.js",
+        "client.go.js",
+        "client.graphql.js",
+        "client.groovy.js",
+        "client.haskell.js",
+        "client.hcl.js",
+        "client.html-derivative.js",
+        "client.html.js",
+        "client.http.js",
+        "client.ini.js",
+        "client.java.js",
+        "client.javascript.js",
+        "client.julia.js",
+        "client.kotlin.js",
+        "client.latex.js",
+        "client.less.js",
+        "client.log.js",
+        "client.lua.js",
+        "client.make.js",
+        "client.markdown.js",
+        "client.mdx.js",
+        "client.nix.js",
+        "client.perl.js",
+        "client.php.js",
+        "client.powershell.js",
+        "client.proto.js",
+        "client.python.js",
+        "client.r.js",
+        "client.rst.js",
+        "client.ruby.js",
+        "client.rust.js",
+        "client.scala.js",
+        "client.scss.js",
+        "client.sql.js",
+        "client.svelte.js",
+        "client.swift.js",
+        "client.system-verilog.js",
+        "client.toml.js",
+        "client.vb.js",
+        "client.verilog.js",
+        "client.vue.js",
+        "client.xml.js",
+        "client.yaml.js"
+      ]
+    },
+    "@deepseek-ai/dsh-client-ui-react": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.react-dom-client.js",
+        "client.react-dom.js",
+        "client.react-jsx-runtime.js",
+        "client.react-virtual.js",
+        "client.react.js",
+        "client.rolldown-runtime.js"
+      ]
+    },
+    "@deepseek-ai/dsh-client-ui-read-aloud": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-reference": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-renderer": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-responsive": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-schedule": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-secret-mask": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-session": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-session-panel": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-session-status": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-account": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-agent-loop": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-general": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-models": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-session-log": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-shell": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-subagent": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-settings-web-search": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-shortcuts": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-browser": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-documentpreview": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.excel.js",
+        "client.frontmatter-fields.js",
+        "client.pdf.js"
+      ]
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-files": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-right": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar-terminal": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.terminal.js"
+      ]
+    },
+    "@deepseek-ai/dsh-client-ui-skill": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-slot-inspector": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-slots": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-subagent": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-theme": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-tool": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-trajectory": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-user-questions": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-workspace": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-client-ui-worktree": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-cordis-client-runner": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-cua": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-cua-animations": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-deepseek-chat-import": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-device-hub": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-client-ui-cot-translation": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-client-ui-forge": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-client-ui-stats": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-client-ui-voice-input": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-inspector": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": [
+        "client.launcher.js",
+        "client.page.js",
+        "client.settings.js"
+      ]
+    },
+    "@deepseek-ai/dsh-experimental-liveshare": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-experimental-session-inspector": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-frame-forwarding": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-host-directory-picker-auto": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-message-quotes": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-session-auto-resume": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-session-log-export": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-shared-texture": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-timeline": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@deepseek-ai/dsh-typert-registry": {
+      "version": "0.4.0-rc.1",
+      "source": "dsh-install",
+      "entrySource": "client.browser.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "@local/dsh-lock-screen": {
+      "version": "1.0.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-files": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-forward": {
+      "version": "0.3.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-hermes-agent": {
+      "version": "0.4.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-kdbx": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-notify": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-perf": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-ssh": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-tasks": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-voice": {
+      "version": "0.11.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-web-legacy": {
+      "version": "0.4.0-rc.1",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    },
+    "dsh-xiezuo": {
+      "version": "0.1.0",
+      "source": "profile",
+      "entrySource": "client.js",
+      "entryArtifact": "client.js",
+      "chunks": []
+    }
+  },
+  "stats": {
+    "shellFiles": 15,
+    "shellTransformed": 2,
+    "pluginPackages": 129,
+    "pluginFiles": 245,
+    "pluginTransformed": 245,
+    "sourceBytes": 36741240,
+    "outputBytes": 32049820
+  }
+}

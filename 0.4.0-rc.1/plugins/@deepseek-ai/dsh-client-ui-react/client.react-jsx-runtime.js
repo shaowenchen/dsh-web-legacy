@@ -1,0 +1,4 @@
+(function(){
+window.__ModuleLoader__.load({id:"@deepseek-ai/dsh-client-ui-react",chunk:"client.react-jsx-runtime.js",deps:["./client.rolldown-runtime.js"],factory:_=>{var n={exports:{}},E=n.exports;const o=_("./client.rolldown-runtime.js");var d=o.t((t=>{var s=Symbol.for("react.transitional.element"),j=Symbol.for("react.fragment");function u(p,r,e){var l=null;if(e!==void 0&&(l=""+e),r.key!==void 0&&(l=""+r.key),"key"in r){e={};for(var i in r)i!=="key"&&(e[i]=r[i])}else e=r;return r=e.ref,{$$typeof:s,type:p,key:l,ref:r!==void 0?r:null,props:e}}t.Fragment=j,t.jsx=u,t.jsxs=u})),a=o.t(((t,s)=>{s.exports=d()})),x=o.r(a(),1),v=x;return n.exports=v,n.exports}});
+
+}).call(typeof window !== "undefined" ? window : this);

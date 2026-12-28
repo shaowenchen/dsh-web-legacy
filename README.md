@@ -29,7 +29,7 @@ dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
 
 Restart `dsh web`.
 
-The repository contains source and the offline builder; build `<version>/` after installing:
+The matching `<version>/` directory is included in the tag and repository. Rebuild only when refreshing client plugins:
 
 ```sh
 cd <plugin-dir>/tools

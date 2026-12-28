@@ -1,0 +1,4 @@
+(function(){
+window.__ModuleLoader__.load({id:"@deepseek-ai/dsh-client-ui-react",deps:["./client.react.js","./client.react-jsx-runtime.js","./client.react-dom.js","./client.react-dom-client.js","./client.react-virtual.js"],factory:e=>{var t={exports:{}},r=t.exports;Object.defineProperty(r,Symbol.toStringTag,{value:"Module"});function c(){}return r.apply=c,t.exports},provides:{react:e=>e("./client.react.js"),"react/jsx-runtime":e=>e("./client.react-jsx-runtime.js"),"react-dom":e=>e("./client.react-dom.js"),"react-dom/client":e=>e("./client.react-dom-client.js"),"@tanstack/react-virtual":e=>e("./client.react-virtual.js")}});
+
+}).call(typeof window !== "undefined" ? window : this);

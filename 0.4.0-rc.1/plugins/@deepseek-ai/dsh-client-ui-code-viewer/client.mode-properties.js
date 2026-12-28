@@ -1,0 +1,4 @@
+(function(){
+window.__ModuleLoader__.load({id:"@deepseek-ai/dsh-client-ui-code-viewer",chunk:"client.mode-properties.js",factory:f=>{var l={exports:{}},r=l.exports;const t={name:"properties",token:function(i,e){var o=i.sol()||e.afterSection,u=i.eol();if(e.afterSection=!1,o&&(e.nextMultiline?(e.inMultiline=!0,e.nextMultiline=!1):e.position="def"),u&&!e.nextMultiline&&(e.inMultiline=!1,e.position="def"),o)for(;i.eatSpace(););var n=i.next();return o&&(n==="#"||n==="!"||n===";")?(e.position="comment",i.skipToEnd(),"comment"):o&&n==="["?(e.afterSection=!0,i.skipTo("]"),i.eat("]"),"header"):n==="="||n===":"?(e.position="quote",null):(n==="\\"&&e.position==="quote"&&i.eol()&&(e.nextMultiline=!0),e.position)},startState:function(){return{position:"def",nextMultiline:!1,inMultiline:!1,afterSection:!1}}};return r.properties=t,l.exports}});
+
+}).call(typeof window !== "undefined" ? window : this);

@@ -1,0 +1,4 @@
+(function(){
+var m=Object.defineProperty;var k=(s,e,i)=>e in s?m(s,e,{enumerable:!0,configurable:!0,writable:!0,value:i}):s[e]=i;var p=(s,e,i)=>k(s,typeof e!="symbol"?e+"":e,i);window.__ModuleLoader__.load({id:"@deepseek-ai/dsh-client-ui-responsive",factory:s=>{var o;var e={exports:{}},i=e.exports;let l=s("@deepseek-ai/cordis"),v=s("@deepseek-ai/dsh-client-ui-primitives/client");var _=(o=class extends l.Service{constructor(c){super(c,"uiResponsive");const d=new Map,u=r=>{let t=d.get(r);if(t===void 0){const n=window.matchMedia(r);t={getSnapshot:()=>n.matches,subscribe:a=>(n.addEventListener("change",a),()=>{n.removeEventListener("change",a)})},d.set(r,t)}return t},h=(0,v.isMobileDevice)();c.slots.provideRoot({keyedHooks:{mediaQuery:u},props:{useMobile:()=>h}})}},p(o,"inject",["slots"]),o);return e.exports=_,e.exports}});
+
+}).call(typeof window !== "undefined" ? window : this);

@@ -135,7 +135,7 @@ function ensureVersionDoc(packageRoot, artifact) {
       '',
       '- 适配时间：' + today,
       '- 插件版本 / Git tag：`' + version + '`',
-      '- 产物目录：`' + version + '/`（本地构建输出，未纳入 Git）',
+      '- 产物目录：`' + version + '/`',
       '- buildId：`' + buildId + '`',
       '- target：`' + target + '`',
       '- 生成时间：`' + generatedAt + '`',
@@ -165,7 +165,7 @@ function ensureVersionDoc(packageRoot, artifact) {
   const text = readFileSync(file, 'utf8')
   let next = text
   next = setLine(next, '- 插件版本 / Git tag：', '- 插件版本 / Git tag：`' + version + '`')
-  next = setLine(next, '- 产物目录：', '- 产物目录：`' + version + '/`（本地构建输出，未纳入 Git）')
+  next = setLine(next, '- 产物目录：', '- 产物目录：`' + version + '/`')
   next = setLine(next, '- buildId：', '- buildId：`' + buildId + '`')
   next = setLine(next, '- target：', '- target：`' + target + '`')
   next = setLine(next, '- 生成时间：', '- 生成时间：`' + generatedAt + '`')
@@ -184,12 +184,26 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
   const pkgPath = join(packageRoot, 'package.json')
   const pkgText = readFileSync(pkgPath, 'utf8')
   const pkg = JSON.parse(pkgText)
+  let pkgChanged = false
   if (pkg.version !== latest) {
-    const updated = pkgText.replace(/("version"\s*:\s*")[^"]*(")/, '$1' + latest + '$2')
-    if (updated === pkgText) throw new Error('could not update package.json version')
-    writeFileSync(pkgPath, updated)
+    pkg.version = latest
+    pkgChanged = true
     log('package version -> ' + latest)
   }
+  const versionEntry = /^\d+\.\d+\.\d+(?:-[^/]+)?\/$/
+  const currentFiles = Array.isArray(pkg.files) ? pkg.files : []
+  const baseFiles = currentFiles.filter((entry) => !versionEntry.test(entry))
+  const versionFiles = artifacts.map((artifact) => artifact.version + '/')
+  const assetsIndex = baseFiles.indexOf('assets/')
+  const nextFiles = assetsIndex === -1
+    ? [...baseFiles, ...versionFiles]
+    : [...baseFiles.slice(0, assetsIndex + 1), ...versionFiles, ...baseFiles.slice(assetsIndex + 1)]
+  if (JSON.stringify(currentFiles) !== JSON.stringify(nextFiles)) {
+    pkg.files = nextFiles
+    pkgChanged = true
+    log('package files -> ' + versionFiles.join(', '))
+  }
+  if (pkgChanged) writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n')
 
   const zhRows = artifacts.map((artifact) => {
     return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
