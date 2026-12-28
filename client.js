@@ -1,8 +1,8 @@
 /**
  * dsh-web-legacy — browser half.
  *
- * Registers the Web(Legacy) settings form on the Plugins page. The checkbox
- * edits the host row's debugOverlay config; the host plugin injects the
+ * Registers the Web(Legacy) settings form on the Plugins page. The sliding
+ * switch edits the host row's debugOverlay config; the host plugin injects the
  * floating debug overlay into /legacy/ only while that value is true.
  */
 window.__ModuleLoader__.load({
@@ -59,7 +59,33 @@ window.__ModuleLoader__.load({
       label: { fontSize: '13px', fontWeight: 500, color: 'var(--dsw-alias-label-primary, inherit)' },
       description: { margin: 0, fontSize: '12px', lineHeight: '18px', color: 'var(--dsw-alias-label-secondary, inherit)' },
       row: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
-      checkbox: { width: '16px', height: '16px', margin: 0, accentColor: 'var(--dsw-alias-brand-primary, #4d6bfe)' },
+      switch: {
+        boxSizing: 'border-box',
+        position: 'relative',
+        flex: '0 0 auto',
+        width: '36px',
+        height: '20px',
+        padding: '2px',
+        border: 0,
+        borderRadius: '999px',
+        background: 'var(--dsw-alias-border-l3, #c7c9d1)',
+        cursor: 'pointer',
+        transition: 'background .15s ease',
+      },
+      switchOn: { background: 'var(--dsw-alias-brand-primary, #4d6bfe)' },
+      switchDisabled: { cursor: 'default', opacity: 0.5 },
+      thumb: {
+        display: 'block',
+        width: '16px',
+        height: '16px',
+        borderRadius: '50%',
+        background: 'var(--dsw-alias-switch-thumb, #fff)',
+        transition: 'transform 120ms ease, background 120ms ease',
+      },
+      thumbOn: {
+        background: 'var(--dsw-alias-label-primary-foreground, #fff)',
+        transform: 'translateX(16px)',
+      },
       optionLabel: { fontSize: '13px', color: 'var(--dsw-alias-label-primary, inherit)' },
       button: {
         height: '34px',
@@ -111,21 +137,22 @@ window.__ModuleLoader__.load({
 
       return h('div', { style: styles.root },
         h('div', { style: styles.field },
-          h('label', { htmlFor: id, style: styles.label }, tt('config.title')),
+          h('span', { id, style: styles.label }, tt('config.title')),
           h('p', { id: `${id}-description`, style: styles.description }, tt('config.description')),
           h('div', { style: styles.row },
-            h('input', {
-              id,
-              type: 'checkbox',
-              checked: draft,
-              disabled,
+            h('button', {
+              type: 'button',
+              role: 'switch',
+              'aria-checked': draft,
+              'aria-labelledby': id,
               'aria-describedby': `${id}-description`,
-              style: styles.checkbox,
-              onChange: (event) => {
-                setDraft(event.target.checked)
+              disabled,
+              style: { ...styles.switch, ...(draft ? styles.switchOn : {}), ...(disabled ? styles.switchDisabled : {}) },
+              onClick: () => {
+                setDraft(!draft)
                 setStatus(null)
               },
-            }),
+            }, h('span', { 'aria-hidden': 'true', style: { ...styles.thumb, ...(draft ? styles.thumbOn : {}) } })),
             h('span', { style: styles.optionLabel }, tt(draft ? 'config.enabled' : 'config.disabled')),
             h('button', {
               type: 'button',
