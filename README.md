@@ -74,4 +74,14 @@ node --test --test-force-exit test/*.test.mjs
 node tools/verify-legacy.mjs --version 0.4.0-rc.1
 ```
 
+Build, verify, commit, move the version tag and push in one step:
+
+```sh
+npm run release -- \
+  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
+  --profile-dir "$HOME/.dsh/profiles/web"
+```
+
+Use `--no-push` to stop after the local commit and tag move, or `--skip-tests` to skip the test suite.
+
 See [docs/DETAIL.md](./docs/DETAIL.md) for how it works, downleveling details and limitations. Per-version notes: [docs/versions/README.md](./docs/versions/README.md).

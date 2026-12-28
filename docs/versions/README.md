@@ -38,7 +38,7 @@ node --test --test-force-exit test/*.test.mjs
 
 4. 构建脚本会自动更新 `package.json` 的 version、README 版本汇总表、`docs/versions/README.md` 和 `<version>/README.md` 的构建元信息（使用 `--no-sync` 可跳过）。补充 `<version>/README.md` 中本版本实际新增或调整的适配内容。
 5. 重新加载插件或重启 DSH，并在真机上重新打开 `/legacy/` 验证。
-6. 提交这些改动，并创建或更新与 DSH 版本同名的 git tag（不带 `v` 前缀）。同一版本更新时复用原目录并移动原 tag；只有 DSH 版本变化时才新建目录和 tag。
+6. 提交这些改动，并创建或更新与 DSH 版本同名的 git tag（不带 `v` 前缀）。同一版本更新时复用原目录并移动原 tag；只有 DSH 版本变化时才新建目录和 tag。也可以直接运行 `npm run release -- --dsh-install ... --profile-dir ...` 自动完成构建、校验、提交、移动 tag 和推送。
 
 如果新版本发现语法/API 缺口：
 

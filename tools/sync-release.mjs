@@ -176,19 +176,22 @@ function ensureVersionDoc(packageRoot, artifact) {
   return true
 }
 
-export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
+export function syncReleaseMetadata({ outRoot, packageRoot, currentVersion = '', log = () => {} }) {
   const artifacts = listLegacyArtifacts(resolve(outRoot))
   if (artifacts.length === 0) return null
   const latest = artifacts[0].version
+  const releaseVersion = currentVersion && artifacts.some((artifact) => artifact.version === currentVersion)
+    ? currentVersion
+    : latest
 
   const pkgPath = join(packageRoot, 'package.json')
   const pkgText = readFileSync(pkgPath, 'utf8')
   const pkg = JSON.parse(pkgText)
   let pkgChanged = false
-  if (pkg.version !== latest) {
-    pkg.version = latest
+  if (pkg.version !== releaseVersion) {
+    pkg.version = releaseVersion
     pkgChanged = true
-    log('package version -> ' + latest)
+    log('package version -> ' + releaseVersion)
   }
   const versionEntry = /^\d+\.\d+\.\d+(?:-[^/]+)?\/$/
   const currentFiles = Array.isArray(pkg.files) ? pkg.files : []
@@ -230,6 +233,6 @@ export function syncReleaseMetadata({ outRoot, packageRoot, log = () => {} }) {
   for (const artifact of artifacts) {
     if (ensureVersionDoc(packageRoot, artifact)) changed++
   }
-  log('release metadata synced: version ' + latest + ', ' + artifacts.length + ' artifact(s), ' + changed + ' file(s) updated')
-  return { version: latest, artifacts, updatedFiles: changed }
+  log('release metadata synced: version ' + releaseVersion + ', ' + artifacts.length + ' artifact(s), ' + changed + ' file(s) updated')
+  return { version: releaseVersion, artifacts, updatedFiles: changed }
 }

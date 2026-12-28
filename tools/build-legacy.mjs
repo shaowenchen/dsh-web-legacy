@@ -319,7 +319,7 @@ async function main() {
   log('built DSH ' + dshVersion + ' -> ' + versionDir + ' (build ' + buildId + ', ' + ((Date.now() - startedAt) / 1000).toFixed(1) + 's)')
   log('stats: ' + JSON.stringify(stats))
   if (!args.noSync && resolve(outRoot) === resolve(packageRoot)) {
-    syncReleaseMetadata({ outRoot, packageRoot, log })
+    syncReleaseMetadata({ outRoot, packageRoot, currentVersion: dshVersion, log })
   }
 }
 

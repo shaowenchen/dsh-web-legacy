@@ -74,4 +74,14 @@ node --test --test-force-exit test/*.test.mjs
 node tools/verify-legacy.mjs --version 0.4.0-rc.1
 ```
 
+一键完成并发布（构建、校验、提交、移动当前版本 tag 并推送）：
+
+```sh
+npm run release -- \
+  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
+  --profile-dir "$HOME/.dsh/profiles/web"
+```
+
+使用 `--no-push` 只做本地提交和 tag 移动；使用 `--skip-tests` 跳过测试。
+
 实现原理、降级内容和限制见 [docs/DETAIL.zh-CN.md](./docs/DETAIL.zh-CN.md)。各版本适配记录见 [docs/versions/README.md](./docs/versions/README.md)。
