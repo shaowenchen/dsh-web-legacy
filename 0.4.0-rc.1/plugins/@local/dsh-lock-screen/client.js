@@ -449,7 +449,7 @@ window.__ModuleLoader__.load({id:"@local/dsh-lock-screen",factory(ge){const ve=g
       .dsh-lock-settingsHeader > .dsh-lock-primary {
         flex: none;
       }
-      @container (width <= 560px) {
+      @container (width <= 540px) {
         .dsh-lock-settingsHeader {
           flex-direction: column;
           align-items: stretch;
@@ -676,6 +676,19 @@ window.__ModuleLoader__.load({id:"@local/dsh-lock-screen",factory(ge){const ve=g
         .dsh-lock-composerShortcut {
           width: 40px;
           padding: 0;
+        }
+      }
+      /* The DSH desktop settings header is 54px high; center the larger
+         tablet-sized action inside it without pushing into the options row. */
+      @media (min-width: 768px) and (max-width: 1024px), (pointer: coarse) and (min-width: 768px) {
+        .dsh-lock-headerLock {
+          height: 40px;
+          transform: translateY(-6px);
+        }
+      }
+      @media (max-width: 767px) {
+        .dsh-lock-headerLock {
+          height: 44px;
         }
       }
       @media (max-width: 640px) and (pointer: coarse) {
