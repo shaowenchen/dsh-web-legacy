@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "dshVersion": "0.4.0-rc.1",
-  "buildId": "077204a1360eca20",
+  "buildId": "89082c99d8fd5ef0",
   "target": "ios14-safari14",
-  "generatedAt": "2026-12-29T21:07:35.482Z",
+  "generatedAt": "2026-12-29T21:08:05.280Z",
   "shell": {
     "dir": "shell",
     "polyfills": "assets/legacy-polyfills.js",
@@ -1058,7 +1058,7 @@
     "pluginPackages": 129,
     "pluginFiles": 245,
     "pluginTransformed": 245,
-    "sourceBytes": 36778381,
-    "outputBytes": 32198882
+    "sourceBytes": 36774553,
+    "outputBytes": 32195956
   }
 }
