@@ -53,26 +53,37 @@ window.__ModuleLoader__.load({
     }
 
     const styles = {
-      root: { display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '560px', padding: '4px 0 16px' },
+      root: { display: 'flex', flexDirection: 'column', gap: '16px', width: '100%', maxWidth: '560px', minWidth: 0, padding: '4px 0 16px', boxSizing: 'border-box' },
       field: { display: 'flex', flexDirection: 'column', gap: '8px' },
       label: { fontSize: '13px', fontWeight: 500, color: 'var(--dsw-alias-label-primary, inherit)' },
-      description: { margin: 0, fontSize: '12px', lineHeight: '18px', color: 'var(--dsw-alias-label-secondary, inherit)' },
-      row: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' },
-      switch: {
+      description: { margin: 0, fontSize: '12px', lineHeight: '18px', color: 'var(--dsw-alias-label-secondary, inherit)', wordBreak: 'break-word' },
+      row: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 },
+      switchButton: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: '0 0 auto',
+        minWidth: '44px',
+        minHeight: '44px',
+        padding: 0,
+        border: 0,
+        background: 'transparent',
+        cursor: 'pointer',
+      },
+      switchButtonDisabled: { cursor: 'default', opacity: 0.5 },
+      track: {
         boxSizing: 'border-box',
         position: 'relative',
-        flex: '0 0 auto',
+        display: 'block',
         width: '36px',
         height: '20px',
         padding: '2px',
         border: 0,
         borderRadius: '999px',
         background: 'var(--dsw-alias-border-l3, #c7c9d1)',
-        cursor: 'pointer',
         transition: 'background .15s ease',
       },
-      switchOn: { background: 'var(--dsw-alias-brand-primary, #4d6bfe)' },
-      switchDisabled: { cursor: 'default', opacity: 0.5 },
+      trackOn: { background: 'var(--dsw-alias-brand-primary, #4d6bfe)' },
       thumb: {
         display: 'block',
         width: '16px',
@@ -132,9 +143,10 @@ window.__ModuleLoader__.load({
               'aria-labelledby': id,
               'aria-describedby': `${id}-description`,
               disabled,
-              style: { ...styles.switch, ...(saved ? styles.switchOn : {}), ...(disabled ? styles.switchDisabled : {}) },
+              style: { ...styles.switchButton, ...(disabled ? styles.switchButtonDisabled : {}) },
               onClick: () => setEnabled(!saved),
-            }, h('span', { 'aria-hidden': 'true', style: { ...styles.thumb, ...(saved ? styles.thumbOn : {}) } })),
+            }, h('span', { 'aria-hidden': 'true', style: { ...styles.track, ...(saved ? styles.trackOn : {}) } },
+              h('span', { style: { ...styles.thumb, ...(saved ? styles.thumbOn : {}) } }))),
             h('span', { style: styles.optionLabel }, tt(saved ? 'config.enabled' : 'config.disabled'))),
           loading
             ? h('p', { style: styles.note }, tt('config.loading'))

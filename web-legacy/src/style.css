@@ -67,6 +67,8 @@ body {
 
 #app {
   height: calc(var(--vh, 1vh) * 100);
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -88,7 +90,11 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: clamp(16px, 4vw, 24px);
+  padding-top: calc(clamp(16px, 4vw, 24px) + env(safe-area-inset-top));
+  padding-bottom: calc(clamp(16px, 4vw, 24px) + env(safe-area-inset-bottom));
+  padding-left: calc(clamp(16px, 4vw, 24px) + env(safe-area-inset-left));
+  padding-right: calc(clamp(16px, 4vw, 24px) + env(safe-area-inset-right));
 }
 
 .boot-text {
@@ -102,13 +108,13 @@ button {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 22px 20px 20px;
+  padding: clamp(18px, 4vw, 22px) clamp(16px, 4vw, 20px);
   box-shadow: var(--shadow);
 }
 
 .login-card h1 {
   margin: 0 0 8px;
-  font-size: 20px;
+  font-size: clamp(18px, 4vw, 20px);
   font-weight: 600;
 }
 
@@ -117,6 +123,7 @@ button {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.55;
+  word-break: break-word;
 }
 
 .login-card textarea {
@@ -140,6 +147,7 @@ button {
 .login-card .btn {
   width: 100%;
   margin-top: 12px;
+  min-height: 44px;
 }
 
 .login-error {
@@ -147,12 +155,16 @@ button {
   margin-top: 10px;
   color: var(--danger);
   font-size: 13px;
+  word-break: break-word;
 }
 
 /* ── main shell ───────────────────────────────────────────────────────── */
 
 .main {
   height: 100%;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--bg);
@@ -162,29 +174,32 @@ button {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  padding: 6px 8px;
-  padding-top: calc(6px + env(safe-area-inset-top));
+  padding: 8px;
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-left: calc(8px + env(safe-area-inset-left));
+  padding-right: calc(8px + env(safe-area-inset-right));
   background: var(--panel);
   border-bottom: 1px solid var(--border);
-  min-height: 52px;
+  min-height: 56px;
 }
 
 .topbar .icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   border: none;
   background: transparent;
-  font-size: 20px;
-  line-height: 40px;
+  font-size: 22px;
+  line-height: 44px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .title-wrap {
   flex: 1 1 auto;
   min-width: 0;
   padding: 0 6px;
+  overflow: hidden;
 }
 
 .chat-title {
@@ -198,9 +213,17 @@ button {
 .status-line {
   display: flex;
   align-items: center;
+  min-width: 0;
   margin-top: 2px;
   font-size: 11px;
   color: var(--muted);
+}
+
+.status-line #status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dot {
@@ -225,9 +248,11 @@ button {
 }
 
 .top-actions {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .btn {
@@ -235,10 +260,11 @@ button {
   background: var(--panel-2);
   color: var(--fg);
   border-radius: 9px;
-  padding: 8px 12px;
-  min-height: 36px;
+  padding: 9px 12px;
+  min-height: 40px;
   font-size: 13px;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .btn.primary {
@@ -267,17 +293,20 @@ button {
   flex: 1 1 auto;
   display: flex;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
   position: relative;
 }
 
 /* sidebar (desktop static, mobile drawer) */
 
 .sidebar {
-  width: 260px;
+  width: clamp(220px, 24vw, 260px);
   flex: 0 0 auto;
   background: var(--panel);
   border-right: 1px solid var(--border);
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -295,8 +324,10 @@ button {
   border: none;
   background: transparent;
   color: var(--accent);
-  padding: 4px 2px;
+  min-height: 40px;
+  padding: 8px 8px;
   font-size: 12px;
+  border-radius: 8px;
 }
 
 .session-list {
@@ -306,11 +337,12 @@ button {
 .session-item {
   display: block;
   width: 100%;
+  min-height: 44px;
   text-align: left;
   border: none;
   background: transparent;
-  border-radius: 9px;
-  padding: 9px 10px;
+  border-radius: 10px;
+  padding: 10px 12px;
   margin-bottom: 2px;
 }
 
@@ -350,6 +382,7 @@ button {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -357,12 +390,16 @@ button {
 .messages {
   flex: 1 1 auto;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 12px 6px;
+  padding: clamp(12px, 3vw, 16px) 12px 8px;
+  padding-left: calc(clamp(12px, 3vw, 16px) + env(safe-area-inset-left));
+  padding-right: calc(clamp(12px, 3vw, 16px) + env(safe-area-inset-right));
   min-height: 0;
 }
 
 .msg {
+  min-width: 0;
   margin-bottom: 12px;
 }
 
@@ -373,10 +410,12 @@ button {
 
 .bubble {
   max-width: 88%;
-  padding: 9px 12px;
+  min-width: 0;
+  padding: 10px 12px;
   border-radius: 14px;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  word-break: break-word;
   -webkit-user-select: text;
   user-select: text;
 }
@@ -426,6 +465,7 @@ button {
 }
 
 .md-code {
+  max-width: 100%;
   margin: 8px 0 0;
   padding: 10px;
   background: var(--code-bg);
@@ -448,6 +488,8 @@ button {
 }
 
 .reasoning summary {
+  min-height: 40px;
+  padding: 6px 0;
   cursor: pointer;
   outline: none;
 }
@@ -463,15 +505,19 @@ button {
 
 .tool-card {
   max-width: 88%;
+  min-width: 0;
   margin-bottom: 10px;
   border: 1px solid var(--border);
   background: var(--assistant-bg);
   border-radius: 10px;
   padding: 6px 10px;
   font-size: 12px;
+  word-break: break-word;
 }
 
 .tool-card summary {
+  min-height: 40px;
+  padding: 6px 0;
   cursor: pointer;
   outline: none;
   color: var(--muted);
@@ -491,6 +537,7 @@ button {
 }
 
 .tool-card pre {
+  max-width: 100%;
   margin: 8px 0 2px;
   padding: 8px;
   background: var(--code-bg);
@@ -506,6 +553,7 @@ button {
 
 .notice {
   max-width: 88%;
+  min-width: 0;
   margin: 4px 0 10px;
   padding: 6px 10px;
   border-radius: 8px;
@@ -513,6 +561,7 @@ button {
   border: 1px solid var(--warn-border);
   color: var(--fg);
   font-size: 12px;
+  word-break: break-word;
 }
 
 .empty-hint {
@@ -531,6 +580,8 @@ button {
 .approvals {
   flex: 0 0 auto;
   padding: 0 10px;
+  padding-left: calc(10px + env(safe-area-inset-left));
+  padding-right: calc(10px + env(safe-area-inset-right));
 }
 
 .approval-card {
@@ -539,6 +590,7 @@ button {
   border-radius: 10px;
   padding: 10px 12px;
   margin-bottom: 8px;
+  word-break: break-word;
 }
 
 .approval-title {
@@ -556,18 +608,23 @@ button {
 .approval-actions {
   margin-top: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
 }
 
 .approval-actions .btn {
-  margin-left: 8px;
+  margin: 8px 0 0 8px;
+  min-height: 40px;
 }
 
 .error-bar {
   flex: 0 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   margin: 0 10px 8px;
+  margin-left: calc(10px + env(safe-area-inset-left));
+  margin-right: calc(10px + env(safe-area-inset-right));
   padding: 8px 10px;
   background: var(--warn-bg);
   border: 1px solid var(--warn-border);
@@ -584,6 +641,7 @@ button {
 .error-bar .link-btn {
   flex: 0 0 auto;
   margin-left: 8px;
+  margin-top: 2px;
 }
 
 .composer {
@@ -592,6 +650,8 @@ button {
   align-items: flex-end;
   padding: 8px 10px;
   padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  padding-left: calc(10px + env(safe-area-inset-left));
+  padding-right: calc(10px + env(safe-area-inset-right));
   background: var(--panel);
   border-top: 1px solid var(--border);
 }
@@ -608,7 +668,7 @@ button {
   font-family: inherit;
   font-size: 16px;
   line-height: 1.4;
-  min-height: 40px;
+  min-height: 44px;
   max-height: 120px;
   overflow-y: auto;
   outline: none;
@@ -621,13 +681,14 @@ button {
 
 .send-btn {
   flex: 0 0 auto;
+  min-width: 56px;
   margin-left: 8px;
   border: none;
   background: var(--accent);
   color: var(--accent-ink);
   border-radius: 12px;
   padding: 0 16px;
-  height: 40px;
+  height: 44px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -644,6 +705,7 @@ button {
   }
 
   .sidebar {
+    width: min(82vw, 300px);
     position: absolute;
     top: 0;
     bottom: 0;
@@ -673,6 +735,71 @@ button {
   .tool-card,
   .notice {
     max-width: 94%;
+  }
+
+  .btn,
+  .link-btn,
+  .approval-actions .btn {
+    min-height: 44px;
+  }
+
+  .top-actions .btn {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .composer {
+    padding-left: calc(8px + env(safe-area-inset-left));
+    padding-right: calc(8px + env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 430px) {
+  .topbar {
+    padding-left: calc(6px + env(safe-area-inset-left));
+    padding-right: calc(6px + env(safe-area-inset-right));
+  }
+
+  .title-wrap {
+    padding: 0 4px;
+  }
+
+  .chat-title {
+    font-size: 14px;
+  }
+
+  .top-actions .btn {
+    padding: 7px 9px;
+    font-size: 12px;
+    margin-left: 5px;
+  }
+
+  .messages {
+    padding-top: 12px;
+  }
+
+  .bubble {
+    padding: 9px 11px;
+  }
+
+  .bubble,
+  .tool-card,
+  .notice {
+    max-width: 96%;
+  }
+
+  .send-btn {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+
+  .approval-actions .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .login-card {
+    border-radius: 12px;
   }
 }
 
