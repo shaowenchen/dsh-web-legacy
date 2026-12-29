@@ -64,6 +64,7 @@
     "test": "node --test --test-force-exit test/*.test.mjs",
     "release": "node tools/release.mjs",
     "build:legacy": "node tools/build-legacy.mjs",
+    "watch:legacy": "node tools/build-legacy.mjs --watch",
     "build:frontend": "npm --prefix web-legacy run build && npm --prefix web-legacy run verify",
     "verify:frontend": "npm --prefix web-legacy run verify"
   }

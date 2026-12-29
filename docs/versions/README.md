@@ -30,6 +30,15 @@ node build-legacy.mjs \
 node verify-legacy.mjs --version <新的 DSH 版本号>
 ```
 
+开发阶段可以使用 `--watch` 监听源文件变化并自动重建：
+
+```bash
+cd /home/shaowenchen/Code/dsh-web-legacy/tools
+node build-legacy.mjs --watch \
+  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
+  --profile-dir "$HOME/.dsh/profiles/web"
+```
+
 3. 运行插件测试：
 
 ```bash

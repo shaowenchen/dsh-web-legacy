@@ -17,7 +17,7 @@
 //
 // Usage:
 //   node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>]
-//                               [--out <dir>] [--skip-profile] [--no-sync] [--quiet]
+//                               [--out <dir>] [--skip-profile] [--no-sync] [--watch] [--quiet]
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -36,6 +36,7 @@ function parseArgs(argv) {
     out: packageRoot,
     skipProfile: false,
     noSync: false,
+    watch: false,
     quiet: false,
   }
   for (let i = 0; i < argv.length; i++) {
@@ -45,9 +46,10 @@ function parseArgs(argv) {
     else if (arg === '--out') args.out = argv[++i] || ''
     else if (arg === '--skip-profile') args.skipProfile = true
     else if (arg === '--no-sync') args.noSync = true
+    else if (arg === '--watch') args.watch = true
     else if (arg === '--quiet') args.quiet = true
     else if (arg === '--help' || arg === '-h') {
-      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--no-sync] [--quiet]')
+      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--no-sync] [--watch] [--quiet]')
       process.exit(0)
     } else {
       throw new Error('unknown argument: ' + arg)
@@ -162,9 +164,7 @@ async function buildPolyfills(outFile) {
   })
 }
 
-async function main() {
-  const args = parseArgs(process.argv.slice(2))
-  const log = args.quiet ? () => {} : (message) => console.log('[legacy-build] ' + message)
+function resolveBuildContext(args) {
   if (!args.dshInstall) {
     throw new Error('missing --dsh-install <path> (or DSH_INSTALL_DIR); point it at the installed @deepseek-ai/dsh package')
   }
@@ -172,16 +172,27 @@ async function main() {
   if (!existsSync(join(dshInstall, 'package.json'))) {
     throw new Error('DSH install not found: ' + dshInstall)
   }
-  const dshVersion = runtimeVersionOf(dshInstall)
   const shellDist = join(dshInstall, 'node_modules', '@deepseek-ai', 'dsh-web-frontend', 'dist')
   if (!existsSync(join(shellDist, 'index.html'))) {
     throw new Error('frontend shell dist not found: ' + join(shellDist, 'index.html'))
   }
+  return {
+    dshInstall,
+    shellDist,
+    profileDir: args.profileDir ? resolve(args.profileDir) : '',
+  }
+}
 
+async function buildOnce(args) {
+  const log = args.quiet ? () => {} : (message) => console.log('[legacy-build] ' + message)
+  const context = resolveBuildContext(args)
+  const dshInstall = context.dshInstall
+  const shellDist = context.shellDist
+  const dshVersion = runtimeVersionOf(dshInstall)
   const packages = new Map()
   scanNodeModules(join(dshInstall, 'node_modules'), 'dsh-install', packages, log)
-  if (!args.skipProfile && args.profileDir) {
-    scanNodeModules(join(resolve(args.profileDir), 'node_modules'), 'profile', packages, log)
+  if (!args.skipProfile && context.profileDir) {
+    scanNodeModules(join(context.profileDir, 'node_modules'), 'profile', packages, log)
   }
 
   const outRoot = resolve(args.out)
@@ -321,6 +332,100 @@ async function main() {
   if (!args.noSync && resolve(outRoot) === resolve(packageRoot)) {
     syncReleaseMetadata({ outRoot, packageRoot, currentVersion: dshVersion, log })
   }
+}
+
+function listWatchFiles(args, context) {
+  const files = new Set()
+  const addFile = (file) => {
+    try {
+      if (statSync(file).isFile()) files.add(file)
+    } catch (error) { /* file may not exist */ }
+  }
+  for (const file of [
+    join(packageRoot, 'client.js'),
+    join(packageRoot, 'lib', 'debug-overlay.js'),
+    join(packageRoot, 'lib', 'viewport.js'),
+    join(here, 'transform.mjs'),
+    join(here, 'polyfills.js'),
+    join(here, 'sync-release.mjs'),
+    join(context.dshInstall, 'package.json'),
+    join(context.dshInstall, 'node_modules', '@deepseek-ai', 'dsh-app-boot', 'package.json'),
+  ]) {
+    addFile(file)
+  }
+  for (const file of walkFiles(context.shellDist)) addFile(file)
+
+  const packages = new Map()
+  scanNodeModules(join(context.dshInstall, 'node_modules'), 'dsh-install', packages, () => {})
+  if (!args.skipProfile && context.profileDir) {
+    scanNodeModules(join(context.profileDir, 'node_modules'), 'profile', packages, () => {})
+  }
+  for (const pkg of packages.values()) {
+    const libDir = dirname(join(pkg.dir, pkg.clientRel))
+    let names = []
+    try { names = readdirSync(libDir) } catch (error) { continue }
+    for (const name of names) {
+      if (/^client(?:\.[^/]+)?\.js$/.test(name) && !name.endsWith('.map') && !name.endsWith('.node.js')) {
+        addFile(join(libDir, name))
+      }
+    }
+  }
+  return [...files].sort()
+}
+
+function watchSnapshot(args, context) {
+  return listWatchFiles(args, context).map((file) => {
+    try {
+      const stat = statSync(file)
+      return file + ':' + stat.mtimeMs + ':' + stat.size
+    } catch (error) {
+      return file + ':missing'
+    }
+  }).join('\n')
+}
+
+async function watch(args) {
+  const context = resolveBuildContext(args)
+  let snapshot = ''
+  let busy = false
+  const rebuild = async (reason) => {
+    if (reason) console.log('[legacy-build] ' + reason)
+    try {
+      await buildOnce(args)
+    } catch (error) {
+      console.error('[legacy-build] watch build failed:', error && error.stack ? error.stack : error)
+    }
+    snapshot = watchSnapshot(args, context)
+  }
+  await rebuild('')
+  console.log('[legacy-build] watching for changes (Ctrl+C to stop)...')
+  const timer = setInterval(async () => {
+    if (busy) return
+    const next = watchSnapshot(args, context)
+    if (next === snapshot) return
+    snapshot = next
+    busy = true
+    try {
+      await rebuild('change detected; rebuilding...')
+    } finally {
+      busy = false
+    }
+  }, 1000)
+  const stop = () => {
+    clearInterval(timer)
+    process.exit(0)
+  }
+  process.on('SIGINT', stop)
+  process.on('SIGTERM', stop)
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2))
+  if (args.watch) {
+    await watch(args)
+    return
+  }
+  await buildOnce(args)
 }
 
 main().catch((error) => {

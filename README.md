@@ -84,4 +84,14 @@ npm run release -- \
 
 Use `--no-push` to stop after the local commit and tag move, or `--skip-tests` to skip the test suite.
 
+Auto-rebuild the legacy artifact on source changes:
+
+```sh
+npm run watch:legacy -- \
+  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
+  --profile-dir "$HOME/.dsh/profiles/web"
+```
+
+Refresh `/legacy/` after a rebuild; reload the Web(Legacy) plugin after changing host-side `lib/` files.
+
 See [docs/DETAIL.md](./docs/DETAIL.md) for how it works, downleveling details and limitations. Per-version notes: [docs/versions/README.md](./docs/versions/README.md).

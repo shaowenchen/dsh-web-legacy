@@ -84,4 +84,14 @@ npm run release -- \
 
 使用 `--no-push` 只做本地提交和 tag 移动；使用 `--skip-tests` 跳过测试。
 
+监听源文件变化并自动重建 legacy 产物：
+
+```sh
+npm run watch:legacy -- \
+  --dsh-install "$(npm root -g)/@deepseek-ai/dsh" \
+  --profile-dir "$HOME/.dsh/profiles/web"
+```
+
+重建后刷新 `/legacy/`；如果修改的是宿主侧 `lib/` 文件，还需要重载 Web(Legacy) 插件。
+
 实现原理、降级内容和限制见 [docs/DETAIL.zh-CN.md](./docs/DETAIL.zh-CN.md)。各版本适配记录见 [docs/versions/README.md](./docs/versions/README.md)。
