@@ -279,6 +279,13 @@ test('parity mode serves the official index rewritten for /legacy/, prebuilt bun
     assert.ok(page.body.includes('(globalThis.__DSH_BOOT_READY__ = globalThis.__DSH_BOOT_READY__ || Promise.withResolvers()).resolve()'))
     assert.ok(page.body.indexOf('legacy-polyfills.js') < page.body.indexOf('__bootScript'))
     assert.ok(!page.body.includes('__DSH_LEGACY_DEBUG__'))
+    assert.ok(page.body.includes('__DSH_LEGACY_AUTO_RELOAD_INSTALLED__'))
+
+    const versionInfo = await request(port, '/legacy/__version')
+    assert.equal(versionInfo.status, 200)
+    const versionJson = JSON.parse(versionInfo.body)
+    assert.equal(versionJson.buildId, 'test')
+    assert.equal(typeof versionJson.instance, 'string')
 
     const polyfills = await request(port, '/legacy/assets/legacy-polyfills.js')
     assert.equal(polyfills.status, 200)

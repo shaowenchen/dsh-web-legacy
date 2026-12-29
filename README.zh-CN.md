@@ -94,6 +94,8 @@ npm run watch:legacy -- \
 
 重建后刷新 `/legacy/`；如果修改的是宿主侧 `lib/` 文件，还需要重载 Web(Legacy) 插件。
 
+监听模式也会在 fallback UI 源文件变化时自动重建 `web-legacy/dist`。已打开的 `/legacy/` 页面会轮询 `/legacy/__version`，在产物构建或插件实例变化时自动刷新。
+
 加上 `--release`（或使用 `npm run watch:legacy:release -- ...`）后，每次重建还会自动校验、测试、提交、移动版本 tag 并推送。
 
 实现原理、降级内容和限制见 [docs/DETAIL.zh-CN.md](./docs/DETAIL.zh-CN.md)。各版本适配记录见 [docs/versions/README.md](./docs/versions/README.md)。

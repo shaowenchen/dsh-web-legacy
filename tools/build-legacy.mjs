@@ -22,7 +22,7 @@
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as esbuild from 'esbuild'
 import { transformCssText, transformJsSource } from './transform.mjs'
@@ -372,6 +372,9 @@ function listWatchFiles(args, context) {
     join(packageRoot, 'client.js'),
     join(packageRoot, 'lib', 'debug-overlay.js'),
     join(packageRoot, 'lib', 'viewport.js'),
+    join(packageRoot, 'web-legacy', 'index.html'),
+    join(packageRoot, 'web-legacy', 'package.json'),
+    join(packageRoot, 'web-legacy', 'vite.config.js'),
     join(here, 'transform.mjs'),
     join(here, 'polyfills.js'),
     join(here, 'sync-release.mjs'),
@@ -379,6 +382,15 @@ function listWatchFiles(args, context) {
     join(context.dshInstall, 'node_modules', '@deepseek-ai', 'dsh-app-boot', 'package.json'),
   ]) {
     addFile(file)
+  }
+  for (const dir of [
+    join(packageRoot, 'lib'),
+    join(packageRoot, 'assets'),
+    join(packageRoot, 'locale'),
+    join(packageRoot, 'web-legacy', 'src'),
+    join(packageRoot, 'web-legacy', 'scripts'),
+  ]) {
+    for (const file of walkFiles(dir)) addFile(file)
   }
   for (const file of walkFiles(context.shellDist)) addFile(file)
 
@@ -400,15 +412,45 @@ function listWatchFiles(args, context) {
   return [...files].sort()
 }
 
-function watchSnapshot(args, context) {
-  return listWatchFiles(args, context).map((file) => {
+function watchState(args, context) {
+  const state = new Map()
+  for (const file of listWatchFiles(args, context)) {
     try {
       const stat = statSync(file)
-      return file + ':' + stat.mtimeMs + ':' + stat.size
-    } catch (error) {
-      return file + ':missing'
-    }
-  }).join('\n')
+      state.set(file, stat.mtimeMs + ':' + stat.size)
+    } catch (error) { /* file disappeared between scan and stat */ }
+  }
+  return state
+}
+
+function changedWatchFiles(previous, next) {
+  const changed = []
+  for (const [file, value] of next) if (previous.get(file) !== value) changed.push(file)
+  for (const file of previous.keys()) if (!next.has(file)) changed.push(file)
+  return changed
+}
+
+function needsFallbackBuild(changed) {
+  const root = join(packageRoot, 'web-legacy') + sep
+  const dist = join(packageRoot, 'web-legacy', 'dist') + sep
+  const modules = join(packageRoot, 'web-legacy', 'node_modules') + sep
+  return changed.some((file) => {
+    const normalized = resolve(file)
+    return normalized.startsWith(root) && !normalized.startsWith(dist) && !normalized.startsWith(modules)
+  })
+}
+
+function runFallbackBuild() {
+  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
+  for (const script of ['build', 'verify']) {
+    const result = spawnSync(npm, ['--prefix', 'web-legacy', 'run', script], {
+      cwd: packageRoot,
+      stdio: 'inherit',
+      env: { ...process.env },
+    })
+    if (result.error) throw result.error
+    if (result.status !== 0) throw new Error('web-legacy ' + script + ' exited with ' + result.status)
+  }
 }
 
 function publishBuilt(args, context) {
@@ -427,27 +469,32 @@ function publishBuilt(args, context) {
 
 async function watch(args) {
   const context = resolveBuildContext(args)
-  let snapshot = ''
+  let state = watchState(args, context)
   let busy = false
-  const rebuild = async (reason) => {
+  const rebuild = async (reason, changed = []) => {
     if (reason) console.log('[legacy-build] ' + reason)
     try {
+      if (needsFallbackBuild(changed)) {
+        console.log('[legacy-build] rebuilding fallback UI...')
+        runFallbackBuild()
+      }
       await buildOnce(args)
     } catch (error) {
       console.error('[legacy-build] watch build failed:', error && error.stack ? error.stack : error)
     }
-    snapshot = watchSnapshot(args, context)
+    state = watchState(args, context)
   }
   await rebuild('')
   console.log('[legacy-build] watching for changes (Ctrl+C to stop)...')
   const timer = setInterval(async () => {
     if (busy) return
-    const next = watchSnapshot(args, context)
-    if (next === snapshot) return
-    snapshot = next
+    const next = watchState(args, context)
+    const changed = changedWatchFiles(state, next)
+    if (changed.length === 0) return
+    state = next
     busy = true
     try {
-      await rebuild('change detected; rebuilding...')
+      await rebuild('change detected; rebuilding...', changed)
     } finally {
       busy = false
     }

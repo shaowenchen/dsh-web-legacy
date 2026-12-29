@@ -94,6 +94,8 @@ npm run watch:legacy -- \
 
 Refresh `/legacy/` after a rebuild; reload the Web(Legacy) plugin after changing host-side `lib/` files.
 
+Watch mode also rebuilds `web-legacy/dist` when fallback UI sources change. Open `/legacy/` pages poll `/legacy/__version` and reload automatically when the artifact build or plugin instance changes.
+
 Add `--release` (or use `npm run watch:legacy:release -- ...`) to also run verification and tests, commit, move the version tag and push after each rebuild.
 
 See [docs/DETAIL.md](./docs/DETAIL.md) for how it works, downleveling details and limitations. Per-version notes: [docs/versions/README.md](./docs/versions/README.md).
