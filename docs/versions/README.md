@@ -39,6 +39,8 @@ node build-legacy.mjs --watch \
   --profile-dir "$HOME/.dsh/profiles/web"
 ```
 
+如果需要每次重建后自动校验、提交、移动 tag 并推送，加上 `--release`。
+
 3. 运行插件测试：
 
 ```bash

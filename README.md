@@ -94,4 +94,6 @@ npm run watch:legacy -- \
 
 Refresh `/legacy/` after a rebuild; reload the Web(Legacy) plugin after changing host-side `lib/` files.
 
+Add `--release` (or use `npm run watch:legacy:release -- ...`) to also run verification and tests, commit, move the version tag and push after each rebuild.
+
 See [docs/DETAIL.md](./docs/DETAIL.md) for how it works, downleveling details and limitations. Per-version notes: [docs/versions/README.md](./docs/versions/README.md).

@@ -17,7 +17,9 @@
 //
 // Usage:
 //   node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>]
-//                               [--out <dir>] [--skip-profile] [--no-sync] [--watch] [--quiet]
+//                               [--out <dir>] [--skip-profile] [--no-sync] [--watch]
+//                               [--release] [--message <msg>] [--no-push] [--quiet]
+import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -37,6 +39,9 @@ function parseArgs(argv) {
     skipProfile: false,
     noSync: false,
     watch: false,
+    release: false,
+    noPush: false,
+    message: '',
     quiet: false,
   }
   for (let i = 0; i < argv.length; i++) {
@@ -47,9 +52,12 @@ function parseArgs(argv) {
     else if (arg === '--skip-profile') args.skipProfile = true
     else if (arg === '--no-sync') args.noSync = true
     else if (arg === '--watch') args.watch = true
+    else if (arg === '--release') args.release = true
+    else if (arg === '--no-push') args.noPush = true
+    else if (arg === '--message') args.message = argv[++i] || ''
     else if (arg === '--quiet') args.quiet = true
     else if (arg === '--help' || arg === '-h') {
-      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--no-sync] [--watch] [--quiet]')
+      console.log('usage: node tools/build-legacy.mjs [--dsh-install <path>] [--profile-dir <path>] [--out <dir>] [--skip-profile] [--no-sync] [--watch] [--release] [--message <msg>] [--no-push] [--quiet]')
       process.exit(0)
     } else {
       throw new Error('unknown argument: ' + arg)
@@ -199,9 +207,12 @@ async function buildOnce(args) {
   const versionDir = join(outRoot, dshVersion)
   const shellOut = join(versionDir, 'shell')
   const pluginsOut = join(versionDir, 'plugins')
+  const manifestPath = join(versionDir, 'manifest.json')
+  let previousManifest = null
+  try { previousManifest = readJson(manifestPath) } catch (error) { previousManifest = null }
   rmSync(shellOut, { recursive: true, force: true })
   rmSync(pluginsOut, { recursive: true, force: true })
-  rmSync(join(versionDir, 'manifest.json'), { force: true })
+  rmSync(manifestPath, { force: true })
   ensureDir(shellOut)
   ensureDir(pluginsOut)
 
@@ -312,12 +323,11 @@ async function buildOnce(args) {
   log('client plugins: ' + stats.pluginPackages + ' package(s), ' + stats.pluginTransformed + ' file(s)')
 
   const buildId = hash.digest('hex').slice(0, 16)
-  const manifest = {
+  const manifestBase = {
     schemaVersion: 1,
     dshVersion,
     buildId,
     target: 'ios14-safari14',
-    generatedAt: new Date().toISOString(),
     shell: {
       dir: 'shell',
       polyfills: 'assets/legacy-polyfills.js',
@@ -326,12 +336,29 @@ async function buildOnce(args) {
     plugins: pluginManifest,
     stats,
   }
-  writeFileSync(join(versionDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
+  let generatedAt = new Date().toISOString()
+  if (previousManifest && previousManifest.generatedAt) {
+    const previousBase = { ...previousManifest }
+    delete previousBase.generatedAt
+    if (JSON.stringify(previousBase) === JSON.stringify(manifestBase)) generatedAt = previousManifest.generatedAt
+  }
+  const manifest = {
+    schemaVersion: manifestBase.schemaVersion,
+    dshVersion: manifestBase.dshVersion,
+    buildId: manifestBase.buildId,
+    target: manifestBase.target,
+    generatedAt,
+    shell: manifestBase.shell,
+    plugins: manifestBase.plugins,
+    stats: manifestBase.stats,
+  }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
   log('built DSH ' + dshVersion + ' -> ' + versionDir + ' (build ' + buildId + ', ' + ((Date.now() - startedAt) / 1000).toFixed(1) + 's)')
   log('stats: ' + JSON.stringify(stats))
   if (!args.noSync && resolve(outRoot) === resolve(packageRoot)) {
     syncReleaseMetadata({ outRoot, packageRoot, currentVersion: dshVersion, log })
   }
+  if (args.release) publishBuilt(args, context)
 }
 
 function listWatchFiles(args, context) {
@@ -382,6 +409,20 @@ function watchSnapshot(args, context) {
       return file + ':missing'
     }
   }).join('\n')
+}
+
+function publishBuilt(args, context) {
+  if (!args.quiet) console.log('[legacy-build] publishing built artifact...')
+  const releaseArgs = [join(here, 'release.mjs'), '--dsh-install', context.dshInstall, '--skip-build']
+  if (args.message) releaseArgs.push('--message', args.message)
+  if (args.noPush) releaseArgs.push('--no-push')
+  const result = spawnSync(process.execPath, releaseArgs, {
+    cwd: packageRoot,
+    stdio: 'inherit',
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+  })
+  if (result.error) throw result.error
+  if (result.status !== 0) throw new Error('release helper exited with ' + result.status)
 }
 
 async function watch(args) {

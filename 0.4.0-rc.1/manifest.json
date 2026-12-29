@@ -3,7 +3,7 @@
   "dshVersion": "0.4.0-rc.1",
   "buildId": "448962bcc82197d3",
   "target": "ios14-safari14",
-  "generatedAt": "2026-12-29T21:00:08.654Z",
+  "generatedAt": "2026-12-29T21:00:30.049Z",
   "shell": {
     "dir": "shell",
     "polyfills": "assets/legacy-polyfills.js",

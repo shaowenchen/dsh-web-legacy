@@ -4,7 +4,7 @@
 //
 // Usage:
 //   node tools/release.mjs [--dsh-install <path>] [--profile-dir <path>]
-//                          [--skip-profile] [--skip-tests] [--message <msg>] [--no-push]
+//                          [--skip-profile] [--skip-build] [--skip-tests] [--message <msg>] [--no-push]
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
@@ -15,7 +15,7 @@ const packageRoot = resolve(here, '..')
 
 function usage() {
   console.log('usage: node tools/release.mjs [--dsh-install <path>] [--profile-dir <path>]')
-  console.log('       [--skip-profile] [--skip-tests] [--message <msg>] [--no-push]')
+  console.log('       [--skip-profile] [--skip-build] [--skip-tests] [--message <msg>] [--no-push]')
 }
 
 function parseArgs(argv) {
@@ -23,6 +23,7 @@ function parseArgs(argv) {
     dshInstall: process.env.DSH_INSTALL_DIR || '',
     profileDir: process.env.DSH_PROFILE_DIR || '',
     skipProfile: false,
+    skipBuild: false,
     skipTests: false,
     noPush: false,
     message: '',
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     if (arg === '--dsh-install') args.dshInstall = argv[++i] || ''
     else if (arg === '--profile-dir') args.profileDir = argv[++i] || ''
     else if (arg === '--skip-profile') args.skipProfile = true
+    else if (arg === '--skip-build') args.skipBuild = true
     else if (arg === '--skip-tests') args.skipTests = true
     else if (arg === '--no-push') args.noPush = true
     else if (arg === '--message') args.message = argv[++i] || ''
@@ -111,11 +113,13 @@ function main() {
   if (!existsSync(join(dshInstall, 'package.json'))) throw new Error('DSH install not found: ' + dshInstall)
   const version = runtimeVersionOf(dshInstall)
 
-  const buildArgs = [join(here, 'build-legacy.mjs'), '--dsh-install', dshInstall]
-  if (args.profileDir) buildArgs.push('--profile-dir', resolve(args.profileDir))
-  if (args.skipProfile) buildArgs.push('--skip-profile')
-  console.log('[release] building DSH ' + version)
-  run(process.execPath, buildArgs)
+  if (!args.skipBuild) {
+    const buildArgs = [join(here, 'build-legacy.mjs'), '--dsh-install', dshInstall]
+    if (args.profileDir) buildArgs.push('--profile-dir', resolve(args.profileDir))
+    if (args.skipProfile) buildArgs.push('--skip-profile')
+    console.log('[release] building DSH ' + version)
+    run(process.execPath, buildArgs)
+  }
 
   const manifestPath = join(packageRoot, version, 'manifest.json')
   if (!existsSync(manifestPath)) throw new Error('missing built artifact: ' + manifestPath)
