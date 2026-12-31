@@ -18,14 +18,19 @@ All updates for a DSH version use the same directory and tag. A new DSH version 
 
 ## Install
 
-<!-- legacy-install-rows:start -->
-### DSH `0.4.0-rc.1`
+Install from GitHub:
 
 ```sh
-dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
+dsh plugin --profile web add github:shaowenchen/dsh-web-legacy
 ```
 
-<!-- legacy-install-rows:end -->
+Update to the latest commit on GitHub:
+
+```sh
+dsh plugin --profile web update dsh-web-legacy
+```
+
+Local `link:` and `file:` installs are deprecated. After making local changes, push them to GitHub first, then run the update command so the installed copy is refreshed from GitHub.
 
 Restart `dsh web`.
 
@@ -97,5 +102,7 @@ Refresh `/legacy/` after a rebuild; reload the Web(Legacy) plugin after changing
 Watch mode also rebuilds `web-legacy/dist` when fallback UI sources change. Open `/legacy/` pages poll `/legacy/__version` and reload automatically when the artifact build or plugin instance changes.
 
 Add `--release` (or use `npm run watch:legacy:release -- ...`) to also run verification and tests, commit, move the version tag and push after each rebuild.
+
+After pushing, refresh the installed profile copy from GitHub with `dsh plugin --profile web update dsh-web-legacy`; do not install the profile plugin from a local `link:` or `file:` path.
 
 See [docs/DETAIL.md](./docs/DETAIL.md) for how it works, downleveling details and limitations. Per-version notes: [docs/versions/README.md](./docs/versions/README.md).

@@ -18,14 +18,19 @@
 
 ## 安装
 
-<!-- legacy-install-rows:start -->
-### DSH `0.4.0-rc.1`
+从 GitHub 安装：
 
 ```sh
-dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#0.4.0-rc.1
+dsh plugin --profile web add github:shaowenchen/dsh-web-legacy
 ```
 
-<!-- legacy-install-rows:end -->
+更新到 GitHub 最新提交：
+
+```sh
+dsh plugin --profile web update dsh-web-legacy
+```
+
+本地 `link:` 和 `file:` 安装方式已废弃。本地修改完成后必须先 push 到 GitHub，再执行 update 命令，让已安装副本从 GitHub 刷新。
 
 安装后重启 `dsh web`。
 
@@ -97,5 +102,7 @@ npm run watch:legacy -- \
 监听模式也会在 fallback UI 源文件变化时自动重建 `web-legacy/dist`。已打开的 `/legacy/` 页面会轮询 `/legacy/__version`，在产物构建或插件实例变化时自动刷新。
 
 加上 `--release`（或使用 `npm run watch:legacy:release -- ...`）后，每次重建还会自动校验、测试、提交、移动版本 tag 并推送。
+
+推送后使用 `dsh plugin --profile web update dsh-web-legacy` 从 GitHub 刷新 profile 中的已安装副本；不要再使用本地 `link:` 或 `file:` 路径安装。
 
 实现原理、降级内容和限制见 [docs/DETAIL.zh-CN.md](./docs/DETAIL.zh-CN.md)。各版本适配记录见 [docs/versions/README.md](./docs/versions/README.md)。

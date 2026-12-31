@@ -9,8 +9,6 @@ import { legacyViewportScript } from '../lib/viewport.js'
 
 const ROW_START = '<!-- legacy-version-rows:start -->'
 const ROW_END = '<!-- legacy-version-rows:end -->'
-const INSTALL_START = '<!-- legacy-install-rows:start -->'
-const INSTALL_END = '<!-- legacy-install-rows:end -->'
 
 function parseVersion(version) {
   const text = String(version || '').trim().replace(/^v/i, '')
@@ -215,20 +213,9 @@ export function syncReleaseMetadata({ outRoot, packageRoot, currentVersion = '',
     return `| \`${artifact.version}\` | \`${artifact.version}\` | \`${artifact.version}/\` |`
   })
   const indexRows = artifacts.map((artifact) => `| \`${artifact.version}\` | [${artifact.version}/README.md](../../${artifact.version}/README.md) |`)
-  const installRows = artifacts.flatMap((artifact) => [
-    '### DSH `' + artifact.version + '`',
-    '',
-    '```sh',
-    'dsh plugin --profile web add github:shaowenchen/dsh-web-legacy#' + artifact.version,
-    '```',
-    '',
-  ])
-
   let changed = 0
   if (replaceRows(join(packageRoot, 'README.md'), enRows)) changed++
   if (replaceRows(join(packageRoot, 'README.zh-CN.md'), zhRows)) changed++
-  if (replaceRows(join(packageRoot, 'README.md'), installRows, INSTALL_START, INSTALL_END)) changed++
-  if (replaceRows(join(packageRoot, 'README.zh-CN.md'), installRows, INSTALL_START, INSTALL_END)) changed++
   if (replaceRows(join(packageRoot, 'docs', 'versions', 'README.md'), indexRows)) changed++
   for (const artifact of artifacts) {
     if (ensureVersionDoc(packageRoot, artifact)) changed++
