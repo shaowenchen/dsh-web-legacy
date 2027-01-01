@@ -32,7 +32,7 @@ app.innerHTML =
   '</div>' +
   '<div id="main-view" class="main hidden">' +
   '  <header class="topbar">' +
-  '    <button id="menu-btn" class="icon-btn" type="button" title="打开会话列表" aria-label="会话列表">☰</button>' +
+  '    <button id="menu-btn" class="icon-btn" type="button" title="打开会话列表" aria-label="会话列表" aria-controls="sidebar" aria-expanded="false">☰</button>' +
   '    <div class="title-wrap">' +
   '      <div id="chat-title" class="chat-title">新会话</div>' +
   '      <div class="status-line"><span id="status-dot" class="dot"></span><span id="status-text">连接中</span></div>' +
@@ -44,7 +44,7 @@ app.innerHTML =
   '  </header>' +
   '  <div class="main-body">' +
   '    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>' +
-  '    <aside id="sidebar" class="sidebar">' +
+  '    <aside id="sidebar" class="sidebar" aria-label="会话列表">' +
   '      <div class="sidebar-head"><span>会话</span><button id="refresh-btn" class="link-btn" type="button" title="刷新会话列表">刷新</button></div>' +
   '      <div id="session-list" class="session-list"></div>' +
   '    </aside>' +
@@ -887,12 +887,14 @@ function openSidebar() {
   state.sidebarOpen = true
   ui.sidebar.classList.add('open')
   ui.sidebarOverlay.classList.remove('hidden')
+  ui.menuBtn.setAttribute('aria-expanded', 'true')
 }
 
 function closeSidebar() {
   state.sidebarOpen = false
   ui.sidebar.classList.remove('open')
   ui.sidebarOverlay.classList.add('hidden')
+  ui.menuBtn.setAttribute('aria-expanded', 'false')
 }
 
 function focusInput() {
@@ -962,6 +964,9 @@ window.addEventListener('hashchange', function () {
   if (state.auth !== 'ready') return
   const id = readHashSession()
   if (id && id !== state.sessionId) openSession(id)
+})
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Escape' && state.sidebarOpen) closeSidebar()
 })
 document.addEventListener('visibilitychange', function () {
   if (!document.hidden && state.auth === 'ready') loadSessions()
