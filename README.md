@@ -101,6 +101,8 @@ Refresh `/legacy/` after a rebuild; reload the Web(Legacy) plugin after changing
 
 Watch mode also rebuilds `web-legacy/dist` when fallback UI sources change. Open `/legacy/` pages poll `/legacy/__version` and reload automatically when the artifact build or plugin instance changes.
 
+The builder always takes `dsh-web-legacy`'s own browser bundle from this checkout, even when the profile copy still points at an older GitHub revision.
+
 Add `--release` (or use `npm run watch:legacy:release -- ...`) to also run verification and tests, commit, move the version tag and push after each rebuild.
 
 After pushing, refresh the installed profile copy from GitHub with `dsh plugin --profile web update dsh-web-legacy`; do not install the profile plugin from a local `link:` or `file:` path.

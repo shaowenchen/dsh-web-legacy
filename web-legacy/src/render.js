@@ -145,19 +145,19 @@ export function itemHtml(item) {
       '</div>'
   } else if (item.kind === 'assistant') {
     const reasoning = item.reasoning
-      ? '<details class="reasoning"><summary>思考过程</summary><div class="reasoning-body">' + escapeText(item.reasoning) + '</div></details>'
+      ? '<details class="reasoning"><summary title="展开或收起思考过程">思考</summary><div class="reasoning-body">' + escapeText(item.reasoning) + '</div></details>'
       : ''
     body = '<div class="bubble assistant-bubble">' + reasoning + renderMarkdown(item.text) + '</div>'
   } else if (item.kind === 'tool-call') {
     body =
-      '<details class="tool-card"><summary>' +
-      '<span class="tool-label">调用工具</span>' +
+      '<details class="tool-card"><summary title="展开或收起工具调用">' +
+      '<span class="tool-label">调用</span>' +
       '<span class="tool-name">' + escapeHtml(item.name) + '</span>' +
       '</summary><pre>' + escapeHtml(item.args) + '</pre></details>'
   } else if (item.kind === 'tool-result') {
     body =
-      '<details class="tool-card' + (item.isError ? ' error' : '') + '"><summary>' +
-      '<span class="tool-label">' + (item.isError ? '工具失败' : '工具结果') + '</span>' +
+      '<details class="tool-card' + (item.isError ? ' error' : '') + '"><summary title="' + (item.isError ? '展开或收起失败的工具调用' : '展开或收起工具结果') + '">' +
+      '<span class="tool-label">' + (item.isError ? '失败' : '结果') + '</span>' +
       (item.name ? '<span class="tool-name">' + escapeHtml(item.name) + '</span>' : '') +
       '</summary><pre>' + escapeHtml(item.text) + '</pre></details>'
   } else if (item.kind === 'notice') {
@@ -168,7 +168,7 @@ export function itemHtml(item) {
 
 export function liveAttemptHtml(attempt) {
   const reasoning = attempt.reasoning
-    ? '<details class="reasoning"><summary>思考过程</summary><div class="reasoning-body">' + escapeText(attempt.reasoning) + '</div></details>'
+    ? '<details class="reasoning"><summary title="展开或收起思考过程">思考</summary><div class="reasoning-body">' + escapeText(attempt.reasoning) + '</div></details>'
     : ''
   const text = attempt.text
     ? '<div class="md-text">' + escapeText(attempt.text) + '</div>'

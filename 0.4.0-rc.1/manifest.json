@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "dshVersion": "0.4.0-rc.1",
-  "buildId": "77a5c8c091d30cd3",
+  "buildId": "9bdfd5ddc80892a2",
   "target": "ios14-safari14",
-  "generatedAt": "2027-01-01T05:37:30.574Z",
+  "generatedAt": "2027-01-01T06:33:30.597Z",
   "shell": {
     "dir": "shell",
     "polyfills": "assets/legacy-polyfills.js",
@@ -1039,7 +1039,7 @@
     },
     "dsh-web-legacy": {
       "version": "0.4.0-rc.1",
-      "source": "profile",
+      "source": "local",
       "entrySource": "client.js",
       "entryArtifact": "client.js",
       "chunks": []
@@ -1058,7 +1058,7 @@
     "pluginPackages": 129,
     "pluginFiles": 245,
     "pluginTransformed": 245,
-    "sourceBytes": 37080326,
-    "outputBytes": 32494071
+    "sourceBytes": 37085916,
+    "outputBytes": 32497899
   }
 }

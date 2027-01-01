@@ -26,6 +26,8 @@ window.__ModuleLoader__.load({
       'config.summary': 'Debug overlay',
       'config.summaryOn': 'Debug overlay: on',
       'config.summaryOff': 'Debug overlay: off',
+      'config.toggleOn': 'Show debug overlay: enabled. Click to disable.',
+      'config.toggleOff': 'Show debug overlay: disabled. Click to enable.',
       'config.saving': 'Saving…',
       'config.saved': 'Saved',
       'config.failed': 'Failed to save the debug overlay setting',
@@ -43,6 +45,8 @@ window.__ModuleLoader__.load({
       'config.summary': '调试悬浮框',
       'config.summaryOn': '调试悬浮框：开启',
       'config.summaryOff': '调试悬浮框：关闭',
+      'config.toggleOn': '显示调试悬浮框：已开启，点击关闭',
+      'config.toggleOff': '显示调试悬浮框：已关闭，点击开启',
       'config.saving': '保存中…',
       'config.saved': '已保存',
       'config.failed': '保存调试悬浮框设置失败',
@@ -119,6 +123,9 @@ window.__ModuleLoader__.load({
       const writable = Boolean(state && state.writable)
       const loading = Boolean(state && state.status === 'loading')
       const disabled = !writable || loading || busy
+      const toggleTitleKey = disabled
+        ? (saved ? 'config.summaryOn' : 'config.summaryOff')
+        : (saved ? 'config.toggleOn' : 'config.toggleOff')
       const setEnabled = (next) => {
         if (disabled) return
         setBusy(true)
@@ -142,6 +149,7 @@ window.__ModuleLoader__.load({
               'aria-checked': saved,
               'aria-labelledby': id,
               'aria-describedby': `${id}-description`,
+              title: tt(toggleTitleKey),
               disabled,
               style: { ...styles.switchButton, ...(disabled ? styles.switchButtonDisabled : {}) },
               onClick: () => setEnabled(!saved),

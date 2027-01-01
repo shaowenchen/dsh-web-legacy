@@ -26,35 +26,35 @@ app.innerHTML =
   '    <h1>DSH Legacy</h1>' +
   '    <p>此界面适用于 iOS 14 / Safari 14 等旧版 WebView。请粘贴启动日志里的登录链接（带 token），或直接输入 token。</p>' +
   '    <textarea id="token-input" rows="3" placeholder="http://…/?token=… 或 token" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>' +
-  '    <button id="login-btn" class="btn primary" type="button">登录</button>' +
+  '    <button id="login-btn" class="btn primary" type="button" title="使用 token 或登录链接登录">登录</button>' +
   '    <div id="login-error" class="login-error"></div>' +
   '  </div>' +
   '</div>' +
   '<div id="main-view" class="main hidden">' +
   '  <header class="topbar">' +
-  '    <button id="menu-btn" class="icon-btn" type="button" aria-label="会话列表">☰</button>' +
+  '    <button id="menu-btn" class="icon-btn" type="button" title="打开会话列表" aria-label="会话列表">☰</button>' +
   '    <div class="title-wrap">' +
   '      <div id="chat-title" class="chat-title">新会话</div>' +
   '      <div class="status-line"><span id="status-dot" class="dot"></span><span id="status-text">连接中</span></div>' +
   '    </div>' +
   '    <div class="top-actions">' +
-  '      <button id="cancel-btn" class="btn subtle hidden" type="button">停止</button>' +
-  '      <button id="new-btn" class="btn" type="button">新会话</button>' +
+  '      <button id="cancel-btn" class="btn subtle hidden" type="button" title="停止当前运行">停止</button>' +
+  '      <button id="new-btn" class="btn" type="button" title="开始新会话">新建</button>' +
   '    </div>' +
   '  </header>' +
   '  <div class="main-body">' +
   '    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>' +
   '    <aside id="sidebar" class="sidebar">' +
-  '      <div class="sidebar-head"><span>会话</span><button id="refresh-btn" class="link-btn" type="button">刷新</button></div>' +
+  '      <div class="sidebar-head"><span>会话</span><button id="refresh-btn" class="link-btn" type="button" title="刷新会话列表">刷新</button></div>' +
   '      <div id="session-list" class="session-list"></div>' +
   '    </aside>' +
   '    <main class="chat">' +
   '      <div id="messages" class="messages"><div id="durable"></div><div id="live"></div></div>' +
   '      <div id="approvals" class="approvals"></div>' +
-  '      <div id="error-bar" class="error-bar hidden"><span id="error-text" class="error-text"></span><button id="error-close" class="link-btn" type="button">关闭</button></div>' +
+  '      <div id="error-bar" class="error-bar hidden"><span id="error-text" class="error-text"></span><button id="error-close" class="link-btn" type="button" title="关闭错误提示">关闭</button></div>' +
   '      <footer class="composer">' +
   '        <textarea id="input" class="input" rows="1" placeholder="输入消息…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>' +
-  '        <button id="send-btn" class="send-btn" type="button">发送</button>' +
+  '        <button id="send-btn" class="send-btn" type="button" title="发送消息">发送</button>' +
   '      </footer>' +
   '    </main>' +
   '  </div>' +
@@ -217,7 +217,9 @@ function renderAuth() {
   }
   if (state.auth === 'required') {
     ui.loginBtn.disabled = state.loginBusy
-    ui.loginBtn.textContent = state.loginBusy ? '登录中…' : '登录'
+    ui.loginBtn.textContent = state.loginBusy ? '登录中' : '登录'
+    ui.loginBtn.title = state.loginBusy ? '正在登录 DSH' : '使用 token 或登录链接登录'
+    ui.loginBtn.setAttribute('aria-busy', state.loginBusy ? 'true' : 'false')
     ui.loginError.textContent = state.authError || ''
   }
 }
@@ -776,6 +778,7 @@ function renderHeader() {
   ui.statusText.textContent = statusText
   setHidden(ui.cancelBtn, !(state.running && state.sessionId))
   ui.sendBtn.disabled = state.sending
+  ui.sendBtn.setAttribute('aria-busy', state.sending ? 'true' : 'false')
 }
 
 function renderSessions() {
@@ -790,7 +793,7 @@ function renderSessions() {
     const title = rowTitle(row) || '未命名会话'
     const active = row.sessionId === state.sessionId ? ' active' : ''
     html +=
-      '<button class="session-item' + active + '" type="button" data-session-id="' + escapeHtml(row.sessionId) + '">' +
+      '<button class="session-item' + active + '" type="button" data-session-id="' + escapeHtml(row.sessionId) + '" title="打开会话：' + escapeHtml(title) + '">' +
       '<span class="session-title">' + escapeHtml(title) + '</span>' +
       '<span class="session-meta">' + escapeHtml(formatTime(row.updatedAt)) + '</span>' +
       '</button>'
@@ -855,8 +858,8 @@ function renderApprovals() {
       '<div class="approval-title">需要批准：' + escapeHtml(approval.toolName) + '</div>' +
       (approval.reason ? '<div class="approval-reason">' + escapeHtml(approval.reason) + '</div>' : '') +
       '<div class="approval-actions">' +
-      '<button type="button" class="btn subtle" data-approval-id="' + escapeHtml(id) + '" data-decision="reject"' + (busy ? ' disabled' : '') + '>拒绝</button>' +
-      '<button type="button" class="btn primary" data-approval-id="' + escapeHtml(id) + '" data-decision="allow"' + (busy ? ' disabled' : '') + '>允许一次</button>' +
+      '<button type="button" class="btn subtle" data-approval-id="' + escapeHtml(id) + '" data-decision="reject"' + (busy ? ' disabled' : '') + ' title="拒绝此次工具调用">拒绝</button>' +
+      '<button type="button" class="btn primary" data-approval-id="' + escapeHtml(id) + '" data-decision="allow"' + (busy ? ' disabled' : '') + ' title="允许一次该工具调用">允许</button>' +
       '</div></div>'
   }
   ui.approvals.innerHTML = html

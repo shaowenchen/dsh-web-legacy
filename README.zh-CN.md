@@ -101,6 +101,8 @@ npm run watch:legacy -- \
 
 监听模式也会在 fallback UI 源文件变化时自动重建 `web-legacy/dist`。已打开的 `/legacy/` 页面会轮询 `/legacy/__version`，在产物构建或插件实例变化时自动刷新。
 
+即使 profile 中安装的副本还停留在旧 GitHub 提交，构建器也始终使用当前仓库里的 `dsh-web-legacy` 浏览器 bundle。
+
 加上 `--release`（或使用 `npm run watch:legacy:release -- ...`）后，每次重建还会自动校验、测试、提交、移动版本 tag 并推送。
 
 推送后使用 `dsh plugin --profile web update dsh-web-legacy` 从 GitHub 刷新 profile 中的已安装副本；不要再使用本地 `link:` 或 `file:` 路径安装。

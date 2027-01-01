@@ -93,6 +93,27 @@ function clientExportOf(manifest) {
   return undefined
 }
 
+// The installed profile copy may lag behind this checkout after switching to
+// GitHub-based installs. Always build this plugin's own browser bundle from the
+// local package so its settings UI matches the source being released.
+function localPackage() {
+  const manifestPath = join(packageRoot, 'package.json')
+  if (!existsSync(manifestPath)) return null
+  let manifest
+  try { manifest = readJson(manifestPath) } catch (error) { return null }
+  if (!manifest.dsh || !manifest.dsh.client) return null
+  const rel = clientExportOf(manifest)
+  if (!rel) return null
+  return {
+    name: manifest.name,
+    version: manifest.version || '0.0.0',
+    dir: packageRoot,
+    manifestPath,
+    clientRel: rel,
+    source: 'local',
+  }
+}
+
 // Scan one node_modules directory (top-level packages + one scope level).
 function scanNodeModules(nodeModulesDir, label, found, log) {
   if (!existsSync(nodeModulesDir)) return
@@ -202,6 +223,8 @@ async function buildOnce(args) {
   if (!args.skipProfile && context.profileDir) {
     scanNodeModules(join(context.profileDir, 'node_modules'), 'profile', packages, log)
   }
+  const ownPackage = localPackage()
+  if (ownPackage) packages.set(ownPackage.name, ownPackage)
 
   const outRoot = resolve(args.out)
   const versionDir = join(outRoot, dshVersion)
